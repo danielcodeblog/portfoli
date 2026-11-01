@@ -79,12 +79,12 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({ isOpen, onClose }) => {
             <h3 className="font-heading font-black text-3xl tracking-tighter text-[#0F211D]">ASSISTANT</h3>
             <div className="flex items-center gap-2 mt-1">
               <span className="w-2 h-2 rounded-full bg-[#D4FF3F] animate-pulse shadow-[0_0_8px_#D4FF3F]"></span>
-              <span className="text-[9px] font-black tracking-[0.4em] text-[#0F211D]/40 uppercase">Secure Uplink</span>
+              <span className="text-[9px] font-black tracking-[0.4em] text-slate-400 uppercase">Secure Uplink</span>
             </div>
           </div>
           <button 
             onClick={onClose}
-            className="p-3 bg-[#0F211D]/5 hover:bg-[#D4FF3F] rounded-full transition-all text-[#0F211D] active:scale-90"
+            className="p-3 bg-slate-100 hover:bg-green-50 rounded-full transition-all text-[#0F211D] hover:text-[#2D5A27] active:scale-90"
           >
             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
           </button>
@@ -96,34 +96,34 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({ isOpen, onClose }) => {
               <div className={`max-w-[85%] p-6 rounded-3xl text-sm leading-relaxed font-bold ${
                 msg.role === 'user' 
                   ? 'bg-[#0F211D] text-white rounded-tr-none' 
-                  : 'bg-white text-[#0F211D] border border-[#0F211D]/5 rounded-tl-none shadow-sm'
+                  : 'bg-green-50/50 text-[#0F211D] border border-green-100 rounded-tl-none shadow-sm'
               }`}>
                 {msg.text || (isTyping && idx === messages.length - 1 ? 'Computing...' : '')}
               </div>
-              <span className="text-[8px] text-[#0F211D]/20 mt-3 font-black uppercase tracking-[0.3em]">
+              <span className="text-[8px] text-slate-400 mt-3 font-black uppercase tracking-[0.3em]">
                 {msg.role === 'user' ? 'GUEST' : 'NEURAL_NODE'}
               </span>
             </div>
           ))}
         </div>
 
-        <div className="p-8 bg-white border-t border-[#0F211D]/5">
+        <div className="p-8 bg-white border-t border-slate-100">
           <form onSubmit={handleSubmit} className="relative">
             <input
               type="text"
               value={input}
               onChange={(e) => setInput(e.target.value)}
               placeholder="Query protocol..."
-              className="w-full bg-white border-2 border-[#0F211D]/5 rounded-2xl p-6 pr-16 text-sm font-bold focus:outline-none focus:border-[#D4FF3F] transition-all text-[#0F211D] placeholder:text-[#0F211D]/20"
+              className="w-full bg-white border-2 border-slate-200 rounded-2xl p-6 pr-16 text-sm font-bold focus:outline-none focus:border-[#2D5A27] transition-all text-[#0F211D] placeholder:text-slate-400"
             />
             <button 
               type="submit"
-              className="absolute right-5 top-1/2 -translate-y-1/2 bg-[#0F211D] text-[#D4FF3F] p-3 rounded-xl hover:scale-110 active:scale-90 transition-all"
+              className="absolute right-5 top-1/2 -translate-y-1/2 bg-[#2D5A27] text-white p-3 rounded-xl hover:scale-110 hover:bg-[#1E3E1A] active:scale-90 transition-all shadow-md shadow-green-900/30"
             >
               <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
             </button>
           </form>
-          <div className="mt-8 flex justify-between items-center opacity-20">
+          <div className="mt-8 flex justify-between items-center opacity-30">
              <span className="text-[7px] font-black tracking-[0.6em] text-[#0F211D] uppercase">Gemini Intelligence</span>
              <span className="text-[7px] font-black tracking-[0.6em] text-[#0F211D] uppercase">Daniel Samuel Studio</span>
           </div>

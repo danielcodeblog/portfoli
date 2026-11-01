@@ -3,15 +3,6 @@ import { Project, Skill, Experience, BlogPost } from './types';
 
 export const PROJECTS: Project[] = [
   {
-    id: 'clursms',
-    title: 'Clursms',
-    category: 'SMS Verification / Fintech',
-    description: 'A high-performance SMS verification and OTP service designed to streamline secure global phone authentication and transaction validation.',
-    imageUrl: 'https://images.unsplash.com/photo-1559526324-4b87b5e36e44?auto=format&fit=crop&q=80&w=1600',
-    tags: ['SMS API', 'OTP Verification', 'Fintech', 'SaaS'],
-    link: 'https://clursms.com/'
-  },
-  {
     id: 'israelamedu',
     title: 'Israel Amedu',
     category: 'Video Production / Portfolio',
@@ -21,31 +12,13 @@ export const PROJECTS: Project[] = [
     link: 'https://ameduisr3el.vercel.app/'
   },
   {
-    id: 'hovapay',
-    title: 'Hovapay',
-    category: 'SaaS / Interface Design',
-    description: 'Modern software ecosystem focusing on streamlined workflows and user-centric productivity tools.',
-    imageUrl: 'https://images.unsplash.com/photo-1522252234503-e356532cafd5?auto=format&fit=crop&q=80&w=1600',
-    tags: ['Tailwind', 'Productivity', 'UX Architecture'],
-    link: 'https://hovapay.hostingersite.com/'
-  },
-  {
-    id: 'myproteiner',
-    title: 'MyProteiner',
-    category: 'E-Commerce / Health',
-    description: 'A robust fitness and nutrition platform built to scale high-performance supplement sales and community engagement.',
-    imageUrl: 'https://images.unsplash.com/photo-1574680096145-d05b474e2155?auto=format&fit=crop&q=80&w=1600',
-    tags: ['WooCommerce', 'Branding', 'SMM Integration'],
-    link: 'https://myproteiner.com/'
-  },
-  {
-    id: 'crackflow',
-    title: 'Crackflow',
-    category: 'Creative Agency / Portfolio',
-    description: 'A high-fidelity digital showcase for creative excellence, featuring smooth motion and minimal aesthetics.',
-    imageUrl: 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&q=80&w=1200',
-    tags: ['GSAP', 'Agency', 'High-Fidelity'],
-    link: 'https://crackflow.hostingersite.com/'
+    id: 'caihgroup',
+    title: 'CAIH Group',
+    category: 'Corporate & Investment / Global Enterprise',
+    description: 'Official corporate digital platform for CAIH Group, delivering strategic industrial advisory, cross-border infrastructure, and investment development.',
+    imageUrl: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&q=80&w=1600',
+    tags: ['Corporate Architecture', 'Investment', 'Enterprise', 'Global'],
+    link: 'https://caihgroup.com/'
   },
   {
     id: 'queuereceipts',
@@ -53,26 +26,35 @@ export const PROJECTS: Project[] = [
     category: 'Fintech / RetailTech',
     description: 'A modern digital receipting solution designed to bridge the gap between physical retail and digital record keeping.',
     imageUrl: 'https://images.unsplash.com/photo-1556740738-b6a63e27c4df?auto=format&fit=crop&q=80&w=1600',
-    tags: ['SaaS', 'Digital Receipts', 'Retail'],
+    tags: ['SaaS', 'Digital Receipts', 'Retail', 'Fintech'],
     link: 'https://queuereceipts.co.uk/'
   },
   {
-    id: 'donmarkelec',
-    title: 'Donmark Elec',
-    category: 'Electrical / Engineering',
-    description: 'A professional digital platform for electrical engineering services, showcasing expertise in industrial and domestic electrical solutions.',
-    imageUrl: 'https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&q=80&w=1600',
-    tags: ['Electrical', 'Engineering', 'Service Provider'],
-    link: 'https://donmarkelec.com/'
+    id: 'clinic',
+    title: 'SmileCraft Clinic',
+    category: 'Healthcare & Dentistry / Modern Care',
+    description: 'Next-generation clinical web portal and patient care platform for modern dental workflows, gentle checkup bookings, and cosmetic treatment appointments.',
+    imageUrl: 'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&q=80&w=1600',
+    tags: ['Dental Care', 'Patient Portal', 'React', 'Online Booking'],
+    link: 'https://clinic-zeta-eosin.vercel.app/'
   },
   {
-    id: '7hrshub',
-    title: '7hrs Hub',
-    category: 'E-Commerce / Health & Gadgets',
-    description: 'A reliable e-commerce platform offering a curated selection of quality gadgets, health, and wellness products with secure payments and fast delivery.',
-    imageUrl: 'https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?auto=format&fit=crop&q=80&w=1600',
-    tags: ['E-Commerce', 'Gadgets', 'Wellness', 'Retail'],
-    link: 'https://7hrshub.com/'
+    id: 'walex',
+    title: 'MatchaNova',
+    category: 'Ceremonial Matcha & Wellness / E-Commerce',
+    description: "From ancient traditions to modern lifestyle: premium ceremonial matcha, kits, drinks, and culinary treats engineered with high-speed digital commerce.",
+    imageUrl: 'https://images.unsplash.com/photo-1536256263959-770b48d82b0a?auto=format&fit=crop&q=80&w=1600',
+    tags: ['MatchaNova', 'Ceremonial Matcha', 'E-Commerce', 'Wellness UI'],
+    link: 'https://walex-omega.vercel.app/'
+  },
+  {
+    id: 'raymond',
+    title: 'Astra Athletics',
+    category: 'Premier NIL & Athlete Platform',
+    description: 'The premier event and digital platform connecting elite student athletes and transfer portal prospects to NIL earning opportunities and brand partnerships.',
+    imageUrl: 'https://images.unsplash.com/photo-1517649763962-0c623266ddc0?auto=format&fit=crop&q=80&w=1600',
+    tags: ['Astra NIL', 'Student Athletes', 'Transfer Portal', 'Sports Media'],
+    link: 'https://raymond-khaki.vercel.app/'
   }
 ];
 
@@ -155,9 +137,7 @@ export const EXPERIENCES: Experience[] = [
 
 export const DANIEL_CONTEXT = `
 You are Daniel Samuel's AI assistant. Daniel is a creative Web Developer and Frontend Engineer with 5+ years of experience in graphic design and web development. 
-His approach blends artistic flair with functionality.
-His portfolio includes Israel Amedu, Hovapay, MyProteiner, Crackflow, Queue Receipts, Donmark Elec, 7hrs Hub, and Clurpay.
-Currently working remotely at Sleekabyte UK.
+His portfolio includes Israel Amedu, CAIH Group, Queue Receipts, SmileCraft Clinic, MatchaNova (artisanal matcha brand), and Astra Athletics (premier NIL athlete platform).
 His motto: "Every design tells a story, and every story deserves to be told beautifully."
 Provide info about his works and services (Web Development, UI/UX, SEO, and Google AdSense).
 Socials:

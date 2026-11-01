@@ -116,7 +116,7 @@ const Header: React.FC = () => {
             className="group flex items-center gap-3.5 overflow-hidden font-heading"
           >
             <div className={`w-8 h-8 md:w-9 md:h-9 rounded-full overflow-hidden border-2 transition-all duration-500 flex items-center justify-center shrink-0 group-hover:scale-105 group-hover:rotate-6
-              ${scrolled || isMenuOpen ? 'border-[#D4FF3F]/40 bg-[#0F211D]' : 'border-[#0F211D]/15 bg-white'}
+              ${scrolled || isMenuOpen ? 'border-white/20 bg-[#0F211D]' : 'border-[#2D5A27]/20 bg-white'}
             `}>
               <img src="/favicon.svg" alt="Daniel's Title Avatar" className="w-full h-full object-cover" />
             </div>
@@ -126,7 +126,7 @@ const Header: React.FC = () => {
               DANIEL<span className={scrolled || isMenuOpen ? 'hidden' : 'inline'}> SAMUEL</span>.
             </div>
             {!scrolled && !isMenuOpen && (
-              <div className="h-[2px] bg-[#D4FF3F] w-8 md:w-12 group-hover:w-16 transition-all duration-500 origin-left hidden sm:block"></div>
+              <div className="h-[2px] bg-[#2D5A27] w-8 md:w-12 group-hover:w-16 transition-all duration-500 origin-left hidden sm:block"></div>
             )}
           </a>
 
@@ -138,7 +138,7 @@ const Header: React.FC = () => {
                 href={link.href}
                 onClick={(e) => handleNavClick(e, link.href)}
                 className={`px-4 xl:px-5 py-2 text-[10px] xl:text-[11px] font-bold uppercase tracking-[0.2em] transition-all relative group
-                  ${scrolled || isMenuOpen ? 'text-white/70 hover:text-[#D4FF3F]' : 'text-[#0F211D]/60 hover:text-[#2D5A27]'}
+                  ${scrolled || isMenuOpen ? 'text-white/80 hover:text-[#D4FF3F]' : 'text-slate-600 hover:text-[#2D5A27]'}
                 `}
               >
                 {link.name}
@@ -148,11 +148,11 @@ const Header: React.FC = () => {
               </a>
             ))}
             <a 
-              href="#contact"
+              href="#contact" 
               onClick={(e) => handleNavClick(e, '#contact')}
               className={`ml-3 xl:ml-4 px-6 xl:px-8 py-2.5 xl:py-3 rounded-full text-[9px] xl:text-[10px] font-black uppercase tracking-widest transition-all duration-500 shadow-xl
                 ${scrolled 
-                  ? 'bg-[#D4FF3F] text-[#0F211D] hover:scale-105' 
+                  ? 'bg-[#D4FF3F] text-[#0F211D] hover:bg-white hover:scale-105' 
                   : 'bg-[#0F211D] text-white hover:bg-[#2D5A27]'
                 }
               `}
@@ -180,7 +180,7 @@ const Header: React.FC = () => {
 
       {/* Mobile/Tablet Overlay */}
       <div 
-        className={`fixed inset-0 z-[900] bg-[#0F211D]/95 backdrop-blur-2xl transition-all duration-700 ease-[cubic-bezier(0.85,0,0.15,1)] flex items-center justify-center lg:hidden`}
+        className={`fixed inset-0 z-[900] bg-[#0F211D]/98 backdrop-blur-2xl transition-all duration-700 ease-[cubic-bezier(0.85,0,0.15,1)] flex items-center justify-center lg:hidden`}
         style={{
             clipPath: isMenuOpen ? 'circle(150% at 100% 0)' : 'circle(0% at 100% 0)',
             visibility: isMenuOpen ? 'visible' : 'hidden',
@@ -205,7 +205,7 @@ const Header: React.FC = () => {
                 <a 
                     href="#contact" 
                     onClick={(e) => handleNavClick(e, '#contact')}
-                    className="inline-block px-10 md:px-14 py-5 md:py-6 bg-[#D4FF3F] text-[#0F211D] rounded-full font-black uppercase tracking-widest text-[10px] md:text-xs hover:scale-110 transition-transform shadow-2xl"
+                    className="inline-block px-10 md:px-14 py-5 md:py-6 bg-[#D4FF3F] text-[#0F211D] hover:bg-white rounded-full font-black uppercase tracking-widest text-[10px] md:text-xs hover:scale-110 transition-transform shadow-2xl"
                 >
                     Start a Project
                 </a>

@@ -44,7 +44,7 @@ const Navigation: React.FC = () => {
         {/* Brand/Logo Pill */}
         <div className={`
           px-4 py-2 rounded-full font-sans font-bold tracking-tight transition-all duration-500
-          ${scrolled ? 'bg-[#A52A2A] text-white scale-95' : 'text-black text-lg'}
+          ${scrolled ? 'bg-[#2D5A27] text-white scale-95 shadow-md shadow-green-900/20' : 'text-[#0F211D] text-lg'}
         `}>
           D.
         </div>
@@ -59,8 +59,8 @@ const Navigation: React.FC = () => {
               className={`
                 px-4 py-2 text-[10px] font-medium uppercase tracking-[0.15em] rounded-full transition-all
                 ${scrolled 
-                  ? 'text-white/90 hover:text-[#8B4513] hover:bg-white/5' 
-                  : 'text-[#8B4513]/80 hover:text-black hover:bg-black/5'
+                  ? 'text-white/90 hover:text-[#D4FF3F] hover:bg-white/5' 
+                  : 'text-slate-600 hover:text-[#2D5A27] hover:bg-green-50/50'
                 }
               `}
             >

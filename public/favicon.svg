@@ -27,19 +27,19 @@
 
     <!-- Cap Color Gradients -->
     <linearGradient id="capGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#1B4D3E"/>
-      <stop offset="50%" stop-color="#11362A"/>
-      <stop offset="100%" stop-color="#0B211A"/>
+      <stop offset="0%" stop-color="#143D32"/>
+      <stop offset="50%" stop-color="#1B4D3E"/>
+      <stop offset="100%" stop-color="#0F211D"/>
     </linearGradient>
     
     <linearGradient id="capBrimGrad" x1="0%" y1="0%" x2="0%" y2="100%">
       <stop offset="0%" stop-color="#2D5A27"/>
-      <stop offset="100%" stop-color="#143D32"/>
+      <stop offset="100%" stop-color="#1F3E1B"/>
     </linearGradient>
 
     <linearGradient id="capUnderBrim" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#4B7082"/>
-      <stop offset="100%" stop-color="#2C4855"/>
+      <stop offset="0%" stop-color="#D4FF3F"/>
+      <stop offset="100%" stop-color="#1B4D3E"/>
     </linearGradient>
 
     <!-- Glasses Frame Style -->
@@ -86,8 +86,8 @@
   <rect width="512" height="512" rx="48" fill="url(#bgGrad)" filter="url(#cardShadow)"/>
   
   <!-- Subtle circular brand glow behind head -->
-  <circle cx="256" cy="240" r="170" fill="#D4FF3F" fill-opacity="0.05"/>
-  <circle cx="256" cy="240" r="130" fill="#2D5A27" fill-opacity="0.04"/>
+  <circle cx="256" cy="240" r="170" fill="#D4FF3F" fill-opacity="0.08"/>
+  <circle cx="256" cy="240" r="130" fill="#2D5A27" fill-opacity="0.06"/>
 
   <!-- PORTRAIT INNER ELEMENTS -->
   <g transform="translate(0, 5)">
@@ -275,8 +275,8 @@
   </g>
   
   <!-- Outer Technical Framelines Overlay and Logo Badge -->
-  <rect x="16" y="16" width="480" height="480" rx="36" fill="none" stroke="#D4FF3F" stroke-width="1.5" stroke-opacity="0.15"/>
-  <rect x="24" y="24" width="464" height="464" rx="28" fill="none" stroke="#2D5A27" stroke-width="1.5" stroke-opacity="0.1"/>
+  <rect x="16" y="16" width="480" height="480" rx="36" fill="none" stroke="#D4FF3F" stroke-width="1.5" stroke-opacity="0.2"/>
+  <rect x="24" y="24" width="464" height="464" rx="28" fill="none" stroke="#2D5A27" stroke-width="1.5" stroke-opacity="0.15"/>
 
   <!-- Logo/Initials Badge -->
   <g transform="translate(450, 450)" filter="url(#elementShadow)">

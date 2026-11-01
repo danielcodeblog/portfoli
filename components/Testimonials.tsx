@@ -103,10 +103,10 @@ const Testimonials: React.FC = () => {
         {/* Master Slider Glass Container */}
         <div 
           id="testimonials-slider-box"
-          className="relative w-full min-h-[600px] md:min-h-[640px] overflow-hidden bg-[#0F211D] text-white p-10 md:p-16 rounded-[2.5rem] border border-[#0F211D]/15 shadow-xl flex flex-col justify-between"
+          className="relative w-full min-h-[600px] md:min-h-[640px] overflow-hidden bg-[#0F211D] text-white p-10 md:p-16 rounded-[2.5rem] border border-white/10 shadow-xl flex flex-col justify-between"
         >
           {/* Subtle light background pulse or mesh */}
-          <div className="absolute top-0 right-0 w-80 h-80 bg-[#D4FF3F]/5 rounded-full blur-[100px] pointer-events-none" />
+          <div className="absolute top-0 right-0 w-80 h-80 bg-[#2D5A27]/15 rounded-full blur-[100px] pointer-events-none" />
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-stretch z-10">
             
@@ -136,7 +136,7 @@ const Testimonials: React.FC = () => {
                       onClick={() => handleThumbnailClick(idx)}
                       className={`overflow-hidden rounded-2xl w-14 h-16 md:w-16 md:h-18 transition-all duration-500 focus:outline-none relative group border-2 ${
                         idx === currentIndex 
-                          ? 'border-[#D4FF3F] scale-105 shadow-md shadow-[#D4FF3F]/10' 
+                          ? 'border-[#D4FF3F] scale-105 shadow-md shadow-lime-500/20' 
                           : 'border-white/10 opacity-50 hover:opacity-100 hover:scale-[1.03]'
                       }`}
                       aria-label={`View review from ${review.name}`}
@@ -212,14 +212,14 @@ const Testimonials: React.FC = () => {
               <div className="flex items-center gap-4 mt-8 lg:mt-0 pt-6 border-t border-white/10">
                 <button
                   onClick={handlePrev}
-                  className="w-12 h-12 rounded-full border border-white/10 bg-white/5 hover:bg-[#D4FF3F] text-white hover:text-[#0F211D] flex items-center justify-center transition-all duration-300 shadow-sm"
+                  className="w-12 h-12 rounded-full border border-white/10 bg-white/5 hover:bg-[#2D5A27] text-white hover:text-white flex items-center justify-center transition-all duration-300 shadow-sm"
                   aria-label="Previous review"
                 >
                   <ArrowLeft className="w-5 h-5" />
                 </button>
                 <button
                   onClick={handleNext}
-                  className="w-12 h-12 rounded-full border border-white/10 bg-[#D4FF3F] hover:bg-white text-[#0F211D] flex items-center justify-center transition-all duration-300 shadow-md"
+                  className="w-12 h-12 rounded-full border border-white/10 bg-[#2D5A27] hover:bg-[#D4FF3F] text-white hover:text-[#0F211D] flex items-center justify-center transition-all duration-300 shadow-md"
                   aria-label="Next review"
                 >
                   <ArrowRight className="w-5 h-5" />

@@ -151,15 +151,15 @@ const Blog: React.FC = () => {
   return (
     <section id="blog" className="py-16 md:py-28 bg-white px-6 md:px-12 lg:px-20 relative overflow-hidden">
       {/* Background Subtle Elements */}
-      <div className="absolute top-0 left-1/4 w-[500px] h-[500px] bg-[radial-gradient(circle_at_center,rgba(139,69,19,0.02),transparent_70%)] pointer-events-none" />
-      <div className="absolute bottom-0 right-1/4 w-[600px] h-[600px] bg-[radial-gradient(circle_at_center,rgba(165,42,42,0.03),transparent_70%)] pointer-events-none" />
+      <div className="absolute top-0 left-1/4 w-[500px] h-[500px] bg-[radial-gradient(circle_at_center,rgba(45,90,39,0.04),transparent_70%)] pointer-events-none" />
+      <div className="absolute bottom-0 right-1/4 w-[600px] h-[600px] bg-[radial-gradient(circle_at_center,rgba(212,255,63,0.05),transparent_70%)] pointer-events-none" />
 
       <div className="max-w-7xl mx-auto align-top">
         {/* Title and Intro Paragraph */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-16 md:mb-24">
           <div className="space-y-4">
-            <h2 className="text-5xl md:text-7xl lg:text-[7.5vw] font-display font-extrabold tracking-tighter text-[#000000] leading-[0.95] lg:leading-[0.9]">
-              IDEAS &<br/><span className="text-[#A52A2A]">INSIGHTS.</span>
+            <h2 className="text-5xl md:text-7xl lg:text-[7.5vw] font-display font-extrabold tracking-tighter text-[#0F211D] leading-[0.95] lg:leading-[0.9]">
+              IDEAS &<br/><span className="text-[#2D5A27]">INSIGHTS.</span>
             </h2>
           </div>
         </div>
@@ -181,7 +181,7 @@ const Blog: React.FC = () => {
               <motion.article 
                 id="blog-spotlight"
                 variants={itemVariants}
-                className="lg:col-span-8 group relative bg-[#0F211D] border border-[#0F211D]/10 rounded-[2.5rem] p-6 sm:p-8 md:p-10 text-white shadow-xl transition-all duration-500 hover:-translate-y-1.5 hover:shadow-2xl hover:shadow-emerald-950/25 overflow-hidden cursor-pointer flex flex-col justify-between" 
+                className="lg:col-span-8 group relative bg-[#0F211D] border border-white/10 rounded-[2.5rem] p-6 sm:p-8 md:p-10 text-white shadow-xl transition-all duration-500 hover:-translate-y-1.5 hover:shadow-2xl hover:shadow-black/25 overflow-hidden cursor-pointer flex flex-col justify-between" 
                 onClick={() => setActivePost(featured)}
               >
                 {/* Image Container for Featured Blog */}
@@ -196,18 +196,18 @@ const Blog: React.FC = () => {
                 </div>
 
                 {/* Ambient Background Spotlights */}
-                <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-[radial-gradient(circle_at_top_right,rgba(165,42,42,0.3),transparent_65%)] pointer-events-none transition-all duration-500 group-hover:opacity-80" />
+                <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-[radial-gradient(circle_at_top_right,rgba(45,90,39,0.3),transparent_65%)] pointer-events-none transition-all duration-500 group-hover:opacity-80" />
                 
                 <div className="relative z-10 flex-grow flex flex-col justify-between py-1">
                   <div>
                     <div className="flex items-center gap-4 mb-3">
-                      <span className="inline-flex items-center gap-2 text-[10px] font-mono font-bold text-[#8B4513] tracking-[0.3em] uppercase">
-                        <span className="w-1.5 h-1.5 rounded-full bg-[#8B4513] animate-pulse"></span>
+                      <span className="inline-flex items-center gap-2 text-[10px] font-mono font-bold text-[#D4FF3F] tracking-[0.3em] uppercase">
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#D4FF3F] animate-pulse"></span>
                         {featured.date}
                       </span>
                     </div>
                     
-                    <h3 className="text-2xl sm:text-3xl md:text-3.5xl font-display font-extrabold text-white mb-3 leading-tight group-hover:text-[#8B4513] transition-colors duration-300">
+                    <h3 className="text-2xl sm:text-3xl md:text-3.5xl font-display font-extrabold text-white mb-3 leading-tight group-hover:text-[#D4FF3F] transition-colors duration-300">
                       {featured.title}
                     </h3>
                     
@@ -222,7 +222,7 @@ const Blog: React.FC = () => {
                         e.stopPropagation();
                         setActivePost(featured);
                       }}
-                      className="group/btn inline-flex items-center gap-2.5 bg-[#8B4513] text-[#FFFFFF] font-mono font-black text-[10px] uppercase tracking-[0.2em] py-3.5 px-6 rounded-full shadow-lg hover:bg-white hover:text-[#000000] transition-all duration-300 transform active:scale-95 group-hover:gap-4"
+                      className="group/btn inline-flex items-center gap-2.5 bg-[#2D5A27] text-white font-mono font-black text-[10px] uppercase tracking-[0.2em] py-3.5 px-6 rounded-full shadow-lg hover:bg-[#D4FF3F] hover:text-[#0F211D] transition-all duration-300 transform active:scale-95 group-hover:gap-4"
                     >
                       Read Full Essay
                       <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover/btn:rotate-45" />
@@ -238,12 +238,12 @@ const Blog: React.FC = () => {
                     key={post.id} 
                     variants={itemVariants}
                     id={`blog-side-card-${post.id}`}
-                    className="w-full group relative bg-white hover:bg-[#A52A2A]/[0.02] border border-[#000000]/8 hover:border-[#A52A2A]/35 rounded-[2rem] p-5 cursor-pointer transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-[#000000]/3 flex flex-col justify-between"
+                    className="w-full group relative bg-white hover:bg-green-50/40 border border-slate-200 hover:border-green-400/40 rounded-[2rem] p-5 cursor-pointer transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-green-950/5 flex flex-col justify-between"
                     onClick={() => setActivePost(post)}
                   >
                     <div>
                       {/* Thumbnail Image inside side-card */}
-                      <div className="w-full h-36 overflow-hidden rounded-xl relative mb-4 border border-[#0F211D]/5">
+                      <div className="w-full h-36 overflow-hidden rounded-xl relative mb-4 border border-slate-100">
                         <img 
                           src={post.imageUrl} 
                           alt={post.title} 
@@ -253,10 +253,10 @@ const Blog: React.FC = () => {
                       </div>
 
                       <div className="flex items-center justify-between gap-4 mb-2.5">
-                        <span className="text-[8px] font-mono font-semibold text-[#2D5A27] tracking-[0.25em] uppercase bg-[#2D5A27]/6 py-1 px-3 rounded-full">
+                        <span className="text-[8px] font-mono font-semibold text-[#2D5A27] tracking-[0.25em] uppercase bg-green-50 py-1 px-3 rounded-full">
                           {post.date}
                         </span>
-                        <span className="text-xs font-mono font-medium text-[#0F211D]/25 group-hover:text-[#2D5A27]/40 tracking-wider transition-colors duration-300">
+                        <span className="text-xs font-mono font-medium text-slate-400 group-hover:text-[#2D5A27]/40 tracking-wider transition-colors duration-300">
                           0{idx + 2}
                         </span>
                       </div>
@@ -265,12 +265,12 @@ const Blog: React.FC = () => {
                         {post.title}
                       </h4>
                       
-                      <p className="text-xs font-sans font-normal text-[#0F211D]/65 line-clamp-2 leading-relaxed mb-1">
+                      <p className="text-xs font-sans font-normal text-slate-600 line-clamp-2 leading-relaxed mb-1">
                         {post.excerpt}
                       </p>
                     </div>
                     
-                    <div className="flex items-center gap-1.5 text-[9px] font-mono font-extrabold uppercase tracking-[0.2em] text-[#0F211D]/50 group-hover:text-[#2D5A27] mt-4 transition-all duration-300">
+                    <div className="flex items-center gap-1.5 text-[9px] font-mono font-extrabold uppercase tracking-[0.2em] text-slate-400 group-hover:text-[#2D5A27] mt-4 transition-all duration-300">
                       Explore Post
                       <ArrowUpRight className="w-3 h-3 transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-300" />
                     </div>
@@ -281,8 +281,8 @@ const Blog: React.FC = () => {
             
             {/* Section Transition Header */}
             <div className="space-y-4 pt-4">
-              <div className="flex items-center justify-between border-b border-[#0F211D]/10 pb-4">
-                <p className="text-[10px] font-mono font-black tracking-[0.4em] uppercase text-[#0F211D]/55 flex items-center gap-2">
+              <div className="flex items-center justify-between border-b border-slate-200 pb-4">
+                <p className="text-[10px] font-mono font-black tracking-[0.4em] uppercase text-slate-500 flex items-center gap-2">
                   <BookOpen className="w-3.5 h-3.5 text-[#2D5A27]" />
                   Technical Library
                 </p>
@@ -299,12 +299,12 @@ const Blog: React.FC = () => {
                   key={post.id} 
                   variants={itemVariants}
                   id={`blog-grid-card-${post.id}`}
-                  className="w-full group relative bg-white hover:bg-[#2D5A27]/[0.02] border border-[#0F211D]/8 hover:border-[#2D5A27]/35 rounded-[2rem] p-6 cursor-pointer transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl hover:shadow-[#0F211D]/3 flex flex-col justify-between"
+                  className="w-full group relative bg-white hover:bg-green-50/40 border border-slate-200 hover:border-green-400/40 rounded-[2rem] p-6 cursor-pointer transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl hover:shadow-green-950/5 flex flex-col justify-between"
                   onClick={() => setActivePost(post)}
                 >
                   <div>
                     {/* Grid card Image Container */}
-                    <div className="w-full h-44 overflow-hidden rounded-xl relative mb-5 border border-[#0F211D]/5">
+                    <div className="w-full h-44 overflow-hidden rounded-xl relative mb-5 border border-slate-100">
                       <img 
                         src={post.imageUrl} 
                         alt={post.title} 
@@ -314,10 +314,10 @@ const Blog: React.FC = () => {
                     </div>
 
                     <div className="flex items-center justify-between gap-4 mb-3">
-                      <span className="text-[9px] font-mono font-bold text-[#2D5A27] tracking-[0.2em] uppercase bg-[#2D5A27]/5 py-0.5 px-2.5 rounded">
+                      <span className="text-[9px] font-mono font-bold text-[#2D5A27] tracking-[0.2em] uppercase bg-green-50 py-0.5 px-2.5 rounded">
                         {post.date}
                       </span>
-                      <span className="text-xs font-mono font-bold text-[#0F211D]/15 group-hover:text-[#2D5A27]/30 transition-colors duration-300">
+                      <span className="text-xs font-mono font-bold text-slate-300 group-hover:text-[#2D5A27]/40 transition-colors duration-300">
                         {(idx + 4) < 10 ? `0${idx + 4}` : idx + 4}
                       </span>
                     </div>
@@ -326,12 +326,12 @@ const Blog: React.FC = () => {
                       {post.title}
                     </h4>
                     
-                    <p className="text-xs text-[#0F211D]/60 line-clamp-3 leading-relaxed">
+                    <p className="text-xs text-slate-600 line-clamp-3 leading-relaxed">
                       {post.excerpt}
                     </p>
                   </div>
                   
-                  <div className="mt-6 pt-4 border-t border-[#0F211D]/5 flex items-center justify-between text-[9px] font-mono font-bold uppercase tracking-wider text-[#0F211D]/40 group-hover:text-[#2D5A27] transition-all duration-300">
+                  <div className="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-[9px] font-mono font-bold uppercase tracking-wider text-slate-400 group-hover:text-[#2D5A27] transition-all duration-300">
                     <span>Read Article</span>
                     <ArrowUpRight className="w-3.5 h-3.5 transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-300" />
                   </div>
@@ -354,17 +354,17 @@ const Blog: React.FC = () => {
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 20 }}
               transition={{ type: 'spring', duration: 0.5 }}
-              className="bg-white text-[#0F211D] w-full max-w-4xl h-full max-h-[90vh] overflow-y-auto rounded-[2rem] border border-[#0F211D]/10 shadow-2xl relative flex flex-col"
+              className="bg-white text-[#0F211D] w-full max-w-4xl h-full max-h-[90vh] overflow-y-auto rounded-[2rem] border border-stone-200 shadow-2xl relative flex flex-col"
               onClick={(e) => e.stopPropagation()}
             >
               {/* Modal Header/Sticky Controls */}
-              <div className="sticky top-0 bg-white/95 backdrop-blur-md z-30 px-6 sm:px-10 py-5 border-b border-[#0F211D]/10 flex justify-between items-center">
+              <div className="sticky top-0 bg-white/95 backdrop-blur-md z-30 px-6 sm:px-10 py-5 border-b border-slate-100 flex justify-between items-center">
                 <span className="text-[10px] font-mono font-bold text-[#2D5A27] tracking-[0.3em] uppercase">
                   {activePost.date}
                 </span>
                 <button 
                   onClick={() => setActivePost(null)}
-                  className="p-2 rounded-full bg-[#0F211D]/5 hover:bg-[#A52A2A]/10 text-[#0F211D] hover:text-[#A52A2A] transition-all duration-300"
+                  className="p-2 rounded-full bg-slate-100 hover:bg-green-50 text-slate-700 hover:text-[#2D5A27] transition-all duration-300"
                   aria-label="Close details"
                 >
                   <X className="w-5 h-5" />

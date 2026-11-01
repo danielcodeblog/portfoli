@@ -24,7 +24,7 @@ const Projects: React.FC = () => {
       <div className="mt-16 md:mt-32 px-6 md:px-20 flex justify-center pb-32 md:pb-64">
         <a 
           href="mailto:danielsamuel1662@gmail.com" 
-          className="group relative px-12 md:px-20 py-8 md:py-10 overflow-hidden rounded-full border border-[#0F211D]/10 hover:border-[#D4FF3F] transition-all duration-700 block text-center"
+          className="group relative px-12 md:px-20 py-8 md:py-10 overflow-hidden rounded-full border border-stone-200 hover:border-[#2D5A27] transition-all duration-700 block text-center"
         >
            <span className="relative z-10 text-[12px] md:text-[14px] font-black uppercase tracking-[0.4em] md:tracking-[0.6em] text-[#0F211D] group-hover:text-white">Start a New Project</span>
            <div className="absolute inset-0 bg-[#0F211D] translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-out"></div>
@@ -71,7 +71,7 @@ const MinimizeProjectCard: React.FC<{ project: any; index: number }> = ({ projec
       }}
     >
       <div 
-        className="relative w-full max-w-[1400px] h-full rounded-[2rem] md:rounded-[3rem] lg:rounded-[4rem] overflow-hidden bg-[#0F211D] shadow-[0_30px_60px_-15px_rgba(0,0,0,0.3)] pointer-events-auto cursor-pointer transition-transform duration-300 ease-out origin-center"
+        className="relative w-full max-w-[1400px] h-full rounded-[2rem] md:rounded-[3rem] lg:rounded-[4rem] overflow-hidden bg-[#0F211D] shadow-[0_30px_60px_-15px_rgba(15,33,29,0.35)] border border-white/10 pointer-events-auto cursor-pointer transition-transform duration-300 ease-out origin-center"
         style={{
           transform: `scale(${scale})`,
           opacity: opacity,
@@ -91,7 +91,7 @@ const MinimizeProjectCard: React.FC<{ project: any; index: number }> = ({ projec
           <div className="space-y-4 md:space-y-6 max-w-2xl">
             <div className="flex items-center gap-4">
               <span className="text-[9px] md:text-[10px] font-black text-[#D4FF3F] tracking-[0.4em] md:tracking-[0.5em] uppercase">{project.category}</span>
-              <div className="h-px w-6 md:w-8 bg-[#D4FF3F]/30"></div>
+              <div className="h-px w-6 md:w-8 bg-[#D4FF3F]/40"></div>
             </div>
             
             <h3 className="text-4xl md:text-6xl lg:text-[8vw] font-heading font-black text-white leading-[0.9] lg:leading-[0.8] tracking-tighter">
@@ -104,7 +104,7 @@ const MinimizeProjectCard: React.FC<{ project: any; index: number }> = ({ projec
 
             <div className="flex flex-wrap gap-2">
               {project.tags.map((tag: string) => (
-                <span key={tag} className="text-[8px] md:text-[9px] font-black uppercase tracking-widest px-3 md:px-4 py-1.5 border border-white/10 text-white/40 rounded-full bg-white/5 backdrop-blur-md">
+                <span key={tag} className="text-[8px] md:text-[9px] font-black uppercase tracking-widest px-3 md:px-4 py-1.5 border border-white/10 text-white/50 rounded-full bg-white/5 backdrop-blur-md">
                   {tag}
                 </span>
               ))}
@@ -116,7 +116,7 @@ const MinimizeProjectCard: React.FC<{ project: any; index: number }> = ({ projec
                 <span className="text-[10px] md:text-[11px] font-black uppercase tracking-[0.4em] md:tracking-[0.5em] text-white">View Project</span>
                 <span className="text-[8px] font-bold text-[#D4FF3F] tracking-widest uppercase opacity-0 group-hover/btn:opacity-100 transition-opacity hidden md:block">Launch live site</span>
             </div>
-            <div className="w-12 h-12 md:w-16 md:h-16 rounded-full bg-[#D4FF3F] flex items-center justify-center text-[#0F211D] transition-all duration-500 group-hover/btn:scale-110 shadow-2xl">
+            <div className="w-12 h-12 md:w-16 md:h-16 rounded-full bg-[#2D5A27] flex items-center justify-center text-white transition-all duration-500 group-hover/btn:scale-110 group-hover/btn:bg-[#D4FF3F] group-hover/btn:text-[#0F211D] shadow-2xl">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" className="md:w-6 md:h-6">
                 <line x1="7" y1="17" x2="17" y2="7"></line>
                 <polyline points="7 7 17 7 17 17"></polyline>

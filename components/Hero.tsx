@@ -62,7 +62,7 @@ const Hero: React.FC = () => {
 
   return (
     <section className="relative w-full h-[95vh] md:h-screen min-h-[600px] bg-white px-4 md:px-8 lg:px-12 pt-28 pb-6 overflow-hidden">
-      <div className="relative h-full w-full overflow-hidden rounded-[2rem] bg-[#0F211D] shadow-2xl border border-[#0F211D]/15">
+      <div className="relative h-full w-full overflow-hidden rounded-[2rem] bg-[#0F211D] shadow-2xl border border-white/10">
         
         {/* Background Cinematic Video Loop */}
         <video
@@ -93,7 +93,7 @@ const Hero: React.FC = () => {
             initial={{ opacity: 0, x: -10 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.8, delay: 0.3 }}
-            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-white/10 bg-[#0F211D]/50 backdrop-blur-md"
+            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-white/10 bg-[#0F211D]/60 backdrop-blur-md"
           >
             <span className="w-2 h-2 rounded-full bg-[#D4FF3F] animate-pulse"></span>
             <span className="text-[8px] font-mono font-black text-white/80 tracking-[0.25em] uppercase">
@@ -131,11 +131,11 @@ const Hero: React.FC = () => {
               >
                 <button
                   onClick={(e) => scrollIntoSection(e, 'contact')}
-                  className="group inline-flex items-center gap-2 self-start rounded-full bg-[#D4FF3F] py-1.5 pl-6 pr-1.5 text-xs font-black uppercase tracking-[0.2em] text-[#0F211D] transition-all duration-300 hover:bg-white"
+                  className="group inline-flex items-center gap-2 self-start rounded-full bg-[#2D5A27] py-1.5 pl-6 pr-1.5 text-xs font-black uppercase tracking-[0.2em] text-white transition-all duration-300 hover:bg-[#D4FF3F] hover:text-[#0F211D] shadow-lg shadow-green-900/40"
                 >
                   Join the lab
-                  <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#0F211D] transition-transform duration-500 group-hover:scale-105">
-                    <ArrowUpRight className="h-4.5 w-4.5 text-[#D4FF3F] group-hover:rotate-45 transition-transform duration-500" />
+                  <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#0F211D] text-[#D4FF3F] transition-transform duration-500 group-hover:scale-105 group-hover:bg-[#142A25] group-hover:text-white">
+                    <ArrowUpRight className="h-4.5 w-4.5 group-hover:rotate-45 transition-transform duration-500" />
                   </span>
                 </button>
               </motion.div>

@@ -18,7 +18,7 @@ const LoadingFallback = () => <div className="min-h-screen flex items-center jus
 
 const MainLayout: React.FC = () => {
   return (
-    <div className="min-h-screen selection:bg-[#8B4513] selection:text-[#FFFFFF] bg-white">
+    <div className="min-h-screen selection:bg-[#2D5A27] selection:text-white bg-white">
       <Header />
       
       <main className="relative z-10">
@@ -46,23 +46,23 @@ const MainLayout: React.FC = () => {
                      Engineer and designer focused on high-performance digital products.
                    </p>
                    <div className="space-y-4">
-                      <p className="text-[10px] font-mono font-black tracking-[0.4em] uppercase text-white mb-3">Core Focus Areas</p>
+                      <p className="text-[10px] font-mono font-black tracking-[0.4em] uppercase text-white/60 mb-3">Core Focus Areas</p>
                       <ul className="text-sm md:text-base font-semibold text-white/90 space-y-3">
-                        <li className="flex items-center justify-between p-4 rounded-xl bg-[#0F211D] hover:bg-[#2D5A27]/10 border border-white/5 hover:border-[#2D5A27]/20 transition-all duration-300 group">
+                        <li className="flex items-center justify-between p-4 rounded-xl bg-[#0F211D] hover:bg-[#2D5A27]/20 border border-white/5 hover:border-[#2D5A27]/30 transition-all duration-300 group">
                           <div className="flex items-center gap-4">
                             <span className="w-2.5 h-2.5 rounded-full bg-[#2D5A27] group-hover:scale-125 transition-transform duration-300"></span>
                             <span>Interface Engineering</span>
                           </div>
                           <span className="text-[9px] font-mono font-bold tracking-wider text-white bg-white/10 border border-white/10 py-1 px-3 rounded-full uppercase">Front-End</span>
                         </li>
-                        <li className="flex items-center justify-between p-4 rounded-xl bg-[#0F211D] hover:bg-[#2D5A27]/10 border border-white/5 hover:border-[#2D5A27]/20 transition-all duration-300 group">
+                        <li className="flex items-center justify-between p-4 rounded-xl bg-[#0F211D] hover:bg-[#2D5A27]/20 border border-white/5 hover:border-[#2D5A27]/30 transition-all duration-300 group">
                           <div className="flex items-center gap-4">
                             <span className="w-2.5 h-2.5 rounded-full bg-[#2D5A27] group-hover:scale-125 transition-transform duration-300"></span>
                             <span>Full-Stack Architecture</span>
                           </div>
                           <span className="text-[9px] font-mono font-bold tracking-wider text-white bg-white/10 border border-white/10 py-1 px-3 rounded-full uppercase">Systems</span>
                         </li>
-                        <li className="flex items-center justify-between p-4 rounded-xl bg-[#0F211D] hover:bg-[#2D5A27]/10 border border-white/5 hover:border-[#2D5A27]/20 transition-all duration-300 group">
+                        <li className="flex items-center justify-between p-4 rounded-xl bg-[#0F211D] hover:bg-[#2D5A27]/20 border border-white/5 hover:border-[#2D5A27]/30 transition-all duration-300 group">
                           <div className="flex items-center gap-4">
                             <span className="w-2.5 h-2.5 rounded-full bg-[#2D5A27] group-hover:scale-125 transition-transform duration-300"></span>
                             <span>PostgreSQL Database Engineering</span>
@@ -78,9 +78,9 @@ const MainLayout: React.FC = () => {
               </div>
               
               <div className="lg:pt-40">
-                <div className="bg-gradient-to-br from-[#142A25] to-[#112420] backdrop-blur-md p-8 md:p-12 lg:p-16 rounded-[2.5rem] border border-white/10 shadow-2xl relative overflow-hidden group hover:shadow-3xl hover:border-[#2D5A27]/20 transition-all duration-700">
-                  <div className="absolute top-0 right-0 w-48 h-48 bg-gradient-to-bl from-[#2D5A27]/5 to-[#2D5A27]/0 rounded-bl-full pointer-events-none group-hover:scale-125 transition-transform duration-1000"></div>
-                  <div className="absolute -left-16 -bottom-16 w-36 h-36 bg-[#2D5A27]/5 rounded-full blur-2xl pointer-events-none"></div>
+                <div className="bg-gradient-to-br from-[#142A25] to-[#112420] backdrop-blur-md p-8 md:p-12 lg:p-16 rounded-[2.5rem] border border-white/10 shadow-2xl relative overflow-hidden group hover:shadow-3xl hover:border-[#2D5A27]/30 transition-all duration-700">
+                  <div className="absolute top-0 right-0 w-48 h-48 bg-gradient-to-bl from-[#2D5A27]/10 to-[#2D5A27]/0 rounded-bl-full pointer-events-none group-hover:scale-125 transition-transform duration-1000"></div>
+                  <div className="absolute -left-16 -bottom-16 w-36 h-36 bg-[#2D5A27]/10 rounded-full blur-2xl pointer-events-none"></div>
                   <Experience isDark={true} />
                 </div>
               </div>

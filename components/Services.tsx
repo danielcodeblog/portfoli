@@ -18,7 +18,7 @@ const Services: React.FC = () => {
         </div>
 
         {/* Grid: 1 col mobile, 2 cols tablet (md), 3 cols desktop (lg) */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px bg-white/5">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px bg-white/10">
           {SERVICES.map((service, idx) => {
             const isWhite = idx === 1 || idx === 4;
             return (
@@ -26,14 +26,14 @@ const Services: React.FC = () => {
                 key={idx} 
                 className={`p-10 md:p-12 group transition-all duration-700 cursor-default ${
                   isWhite 
-                    ? 'bg-white text-[#0F211D] hover:bg-[#0F211D] hover:text-white' 
+                    ? 'bg-white text-[#0F211D] hover:bg-[#142A25] hover:text-white' 
                     : 'bg-[#0F211D] text-white hover:bg-white hover:text-[#0F211D]'
                 }`}
               >
                 <span className={`text-4xl md:text-5xl font-heading font-black mb-10 md:mb-16 block transition-all ${
                   isWhite 
-                    ? 'opacity-30 group-hover:opacity-10' 
-                    : 'opacity-10 group-hover:opacity-100'
+                    ? 'opacity-40 group-hover:opacity-20 text-[#2D5A27]' 
+                    : 'opacity-25 group-hover:opacity-100 text-[#D4FF3F]'
                 }`}>
                   {service.icon}
                 </span>
@@ -43,7 +43,7 @@ const Services: React.FC = () => {
                 <p className={`text-sm md:text-base font-normal leading-relaxed transition-opacity duration-500 ${
                   isWhite 
                     ? 'opacity-80 group-hover:opacity-90' 
-                    : 'opacity-60 group-hover:opacity-90'
+                    : 'opacity-70 group-hover:opacity-90'
                 }`}>
                   {service.desc}
                 </p>
