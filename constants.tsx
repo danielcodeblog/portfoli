@@ -1,5 +1,6 @@
 
 import { Project, Skill, Experience, BlogPost } from './types';
+import { ASSETS } from './src/assets';
 
 export const PROJECTS: Project[] = [
   {
@@ -7,7 +8,7 @@ export const PROJECTS: Project[] = [
     title: 'Israel Amedu',
     category: 'Video Production / Portfolio',
     description: 'A cinematic digital showcase for video editor Israel Amedu, featuring high-fidelity edits from music videos to commercial storytelling.',
-    imageUrl: '/src/assets/images/project_israel_amedu_1796565296065.jpg',
+    imageUrl: ASSETS.images.projectIsraelAmedu,
     tags: ['Video Editing', 'Cinematic', 'Portfolio', 'Creative'],
     link: 'https://ameduisr3el.vercel.app/'
   },
@@ -16,7 +17,7 @@ export const PROJECTS: Project[] = [
     title: '1031 Matcha',
     category: 'Ceremonial Matcha & Wellness / E-Commerce',
     description: 'Brand storefront and e-commerce experience for 1031 Matcha, showcasing 100% organic stone-ground ceremonial Japanese matcha sourced from Uji, Kyoto with nationwide delivery.',
-    imageUrl: '/src/assets/images/project_1031_matcha_1796565597922.jpg',
+    imageUrl: ASSETS.images.project1031Matcha,
     tags: ['1031 Matcha', 'Ceremonial Tea', 'E-Commerce', 'Brand UI'],
     link: 'https://1031matcha.net/'
   },
@@ -25,7 +26,7 @@ export const PROJECTS: Project[] = [
     title: 'CAIH Group',
     category: 'Corporate & Investment / Global Enterprise',
     description: 'Official corporate digital platform for CAIH Group, delivering strategic industrial advisory, cross-border infrastructure, and investment development.',
-    imageUrl: '/src/assets/images/project_caih_group_1796565296542.jpg',
+    imageUrl: ASSETS.images.projectCaihGroup,
     tags: ['Corporate Architecture', 'Investment', 'Enterprise', 'Global'],
     link: 'https://caihgroup.com/'
   },
@@ -34,7 +35,7 @@ export const PROJECTS: Project[] = [
     title: 'Queue Receipts',
     category: 'Fintech / RetailTech',
     description: 'A modern digital receipting solution designed to bridge the gap between physical retail and digital record keeping.',
-    imageUrl: '/src/assets/images/project_queue_receipts_1796565297295.jpg',
+    imageUrl: ASSETS.images.projectQueueReceipts,
     tags: ['SaaS', 'Digital Receipts', 'Retail', 'Fintech'],
     link: 'https://queuereceipts.co.uk/'
   },
@@ -43,25 +44,16 @@ export const PROJECTS: Project[] = [
     title: 'SmileCraft Clinic',
     category: 'Healthcare & Dentistry / Modern Care',
     description: 'Next-generation clinical web portal and patient care platform for modern dental workflows, gentle checkup bookings, and cosmetic treatment appointments.',
-    imageUrl: '/src/assets/images/project_smilecraft_clinic_1796565297639.jpg',
+    imageUrl: ASSETS.images.projectSmilecraftClinic,
     tags: ['Dental Care', 'Patient Portal', 'React', 'Online Booking'],
     link: 'https://clinic-zeta-eosin.vercel.app/'
-  },
-  {
-    id: 'walex',
-    title: 'MatchaNova',
-    category: 'Ceremonial Matcha & Wellness / E-Commerce',
-    description: "From ancient traditions to modern lifestyle: premium ceremonial matcha, kits, drinks, and culinary treats engineered with high-speed digital commerce.",
-    imageUrl: '/src/assets/images/project_matchanova_1796565297387.jpg',
-    tags: ['MatchaNova', 'Ceremonial Matcha', 'E-Commerce', 'Wellness UI'],
-    link: 'https://walex-omega.vercel.app/'
   },
   {
     id: 'raymond',
     title: 'Astra Athletics',
     category: 'Premier NIL & Athlete Platform',
     description: 'The premier event and digital platform connecting elite student athletes and transfer portal prospects to NIL earning opportunities and brand partnerships.',
-    imageUrl: '/src/assets/images/project_astra_athletics_1796565298298.jpg',
+    imageUrl: ASSETS.images.projectAstraAthletics,
     tags: ['Astra NIL', 'Student Athletes', 'Transfer Portal', 'Sports Media'],
     link: 'https://raymond-khaki.vercel.app/'
   }
@@ -227,7 +219,7 @@ export const PRICING_PLANS = [
 
 export const DANIEL_CONTEXT = `
 You are Daniel Samuel's AI assistant. Daniel is a creative Web Developer and Frontend Engineer with 5+ years of experience in graphic design and web development. 
-His portfolio includes Israel Amedu, 1031 Matcha (1031matcha.net), CAIH Group, Queue Receipts, SmileCraft Clinic, MatchaNova, and Astra Athletics (premier NIL athlete platform).
+His portfolio includes Israel Amedu, 1031 Matcha (1031matcha.net), CAIH Group, Queue Receipts, SmileCraft Clinic, and Astra Athletics (premier NIL athlete platform).
 His motto: "Every design tells a story, and every story deserves to be told beautifully."
 Provide info about his works and services (Web Development, UI/UX, SEO, and Google AdSense).
 Socials:

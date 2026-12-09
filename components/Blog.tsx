@@ -3,6 +3,7 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import { ArrowUpRight, BookOpen, X } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { BLOG_POSTS } from '../constants';
+import { ASSETS } from '../src/assets';
 import { useAdSenseScript } from './useAdSenseScript';
 
 const updateMetaTags = (post: (typeof BLOG_POSTS)[0] | null) => {
@@ -10,7 +11,7 @@ const updateMetaTags = (post: (typeof BLOG_POSTS)[0] | null) => {
   const defaultDesc =
     'Deep tech analysis, hardware engineering reviews, and elite custom web development architectures. Discover the intersection of high-performance logic and visual aesthetics.';
   const defaultUrl = 'https://yourtechguyng.com';
-  const defaultImage = '/src/assets/images/daniel_studio_hero_1794338790401.jpg';
+  const defaultImage = ASSETS.images.heroPortrait;
 
   const title = post ? `${post.title} | yourtchguy` : defaultTitle;
   const desc = post ? post.excerpt : defaultDesc;

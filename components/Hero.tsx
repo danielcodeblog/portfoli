@@ -12,8 +12,8 @@ const Hero: React.FC = () => {
     offset: ['start start', 'end start'],
   });
 
-  const portraitY = useTransform(scrollYProgress, [0, 1], ['0%', '14%']);
-  const portraitScale = useTransform(scrollYProgress, [0, 1], [1, 1.08]);
+  const portraitY = useTransform(scrollYProgress, [0, 1], ['0%', '10%']);
+  const portraitScale = useTransform(scrollYProgress, [0, 1], [1, 1.04]);
   const lockupY = useTransform(scrollYProgress, [0, 1], ['0%', '-10%']);
   const lockupOpacity = useTransform(scrollYProgress, [0, 0.75], [1, 0.15]);
 
@@ -40,27 +40,34 @@ const Hero: React.FC = () => {
         className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[900px] h-[900px] bg-[radial-gradient(circle_at_center,rgba(255,77,18,0.12),transparent_70%)] pointer-events-none blur-3xl z-0"
       />
 
-      {/* Fullscreen Hero Portrait with Subtle Scroll Parallax */}
+      {/* Fullscreen Studio Portrait Stage with Seamless Edge Blending */}
       <motion.div
         style={{ y: portraitY, scale: portraitScale }}
-        className="absolute inset-0 w-full h-full pointer-events-none z-0 overflow-hidden bg-[#0D0F12] will-change-transform"
+        className="absolute inset-0 w-full h-full pointer-events-none z-0 overflow-hidden bg-[#0D0F12] will-change-transform flex justify-center"
       >
         {!imgError ? (
-          <motion.img
-            initial={{ scale: 1.06, opacity: 0 }}
-            animate={{ scale: 1, opacity: 1 }}
-            transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
-            src={ASSETS.images.heroPortrait}
-            alt="yourtchguy — Daniel Samuel"
-            referrerPolicy="no-referrer"
-            onError={() => setImgError(true)}
-            className="w-full h-full object-cover object-[center_20%] md:object-[center_14%]"
-          />
+          <div className="relative w-full md:max-w-[820px] lg:max-w-[900px] h-full">
+            <motion.img
+              initial={{ scale: 1.03, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
+              src={ASSETS.images.heroPortrait}
+              alt="yourtchguy — Daniel Samuel"
+              referrerPolicy="no-referrer"
+              onError={() => setImgError(true)}
+              className="w-full h-full object-cover object-[center_18%] md:object-[center_16%]"
+            />
+            {/* Seamless horizontal studio blend into #0D0F12 */}
+            <div className="hidden md:block absolute inset-y-0 left-0 w-36 bg-gradient-to-r from-[#0D0F12] to-transparent pointer-events-none" />
+            <div className="hidden md:block absolute inset-y-0 right-0 w-36 bg-gradient-to-l from-[#0D0F12] to-transparent pointer-events-none" />
+          </div>
         ) : (
           <div className="w-full h-full bg-gradient-to-br from-[#171B21] via-[#0D0F12] to-[#1E130F]" />
         )}
-        {/* Measured scrim keeping upper portrait bright and lower editorial lockup legible */}
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0D0F12] via-[#0D0F12]/45 to-black/30 pointer-events-none" />
+
+        {/* Measured bottom-only scrim keeping face & studio lighting bright while keeping lower text crisp */}
+        <div className="absolute inset-x-0 bottom-0 h-[55%] bg-gradient-to-t from-[#0D0F12] via-[#0D0F12]/70 to-transparent pointer-events-none" />
+        <div className="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-[#0D0F12]/55 to-transparent pointer-events-none" />
       </motion.div>
 
       {/* Top Spacer for Fixed Header */}
@@ -133,16 +140,6 @@ const Hero: React.FC = () => {
             </motion.div>
           </div>
 
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.38, ease: [0.16, 1, 0.3, 1] }}
-            className="hidden sm:flex flex-col lg:items-end gap-1 text-xs font-mono text-white/70 shrink-0"
-          >
-            <span>Frontend Engineering</span>
-            <span>UI/UX Design Systems</span>
-            <span>Full-Stack Delivery</span>
-          </motion.div>
         </div>
       </motion.div>
     </section>
