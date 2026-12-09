@@ -7,16 +7,25 @@ export const PROJECTS: Project[] = [
     title: 'Israel Amedu',
     category: 'Video Production / Portfolio',
     description: 'A cinematic digital showcase for video editor Israel Amedu, featuring high-fidelity edits from music videos to commercial storytelling.',
-    imageUrl: 'https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&q=80&w=1600',
+    imageUrl: '/src/assets/images/project_israel_amedu_1796565296065.jpg',
     tags: ['Video Editing', 'Cinematic', 'Portfolio', 'Creative'],
     link: 'https://ameduisr3el.vercel.app/'
+  },
+  {
+    id: '1031matcha',
+    title: '1031 Matcha',
+    category: 'Ceremonial Matcha & Wellness / E-Commerce',
+    description: 'Brand storefront and e-commerce experience for 1031 Matcha, showcasing 100% organic stone-ground ceremonial Japanese matcha sourced from Uji, Kyoto with nationwide delivery.',
+    imageUrl: '/src/assets/images/project_1031_matcha_1796565597922.jpg',
+    tags: ['1031 Matcha', 'Ceremonial Tea', 'E-Commerce', 'Brand UI'],
+    link: 'https://1031matcha.net/'
   },
   {
     id: 'caihgroup',
     title: 'CAIH Group',
     category: 'Corporate & Investment / Global Enterprise',
     description: 'Official corporate digital platform for CAIH Group, delivering strategic industrial advisory, cross-border infrastructure, and investment development.',
-    imageUrl: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&q=80&w=1600',
+    imageUrl: '/src/assets/images/project_caih_group_1796565296542.jpg',
     tags: ['Corporate Architecture', 'Investment', 'Enterprise', 'Global'],
     link: 'https://caihgroup.com/'
   },
@@ -25,7 +34,7 @@ export const PROJECTS: Project[] = [
     title: 'Queue Receipts',
     category: 'Fintech / RetailTech',
     description: 'A modern digital receipting solution designed to bridge the gap between physical retail and digital record keeping.',
-    imageUrl: 'https://images.unsplash.com/photo-1556740738-b6a63e27c4df?auto=format&fit=crop&q=80&w=1600',
+    imageUrl: '/src/assets/images/project_queue_receipts_1796565297295.jpg',
     tags: ['SaaS', 'Digital Receipts', 'Retail', 'Fintech'],
     link: 'https://queuereceipts.co.uk/'
   },
@@ -34,7 +43,7 @@ export const PROJECTS: Project[] = [
     title: 'SmileCraft Clinic',
     category: 'Healthcare & Dentistry / Modern Care',
     description: 'Next-generation clinical web portal and patient care platform for modern dental workflows, gentle checkup bookings, and cosmetic treatment appointments.',
-    imageUrl: 'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&q=80&w=1600',
+    imageUrl: '/src/assets/images/project_smilecraft_clinic_1796565297639.jpg',
     tags: ['Dental Care', 'Patient Portal', 'React', 'Online Booking'],
     link: 'https://clinic-zeta-eosin.vercel.app/'
   },
@@ -43,7 +52,7 @@ export const PROJECTS: Project[] = [
     title: 'MatchaNova',
     category: 'Ceremonial Matcha & Wellness / E-Commerce',
     description: "From ancient traditions to modern lifestyle: premium ceremonial matcha, kits, drinks, and culinary treats engineered with high-speed digital commerce.",
-    imageUrl: 'https://images.unsplash.com/photo-1536256263959-770b48d82b0a?auto=format&fit=crop&q=80&w=1600',
+    imageUrl: '/src/assets/images/project_matchanova_1796565297387.jpg',
     tags: ['MatchaNova', 'Ceremonial Matcha', 'E-Commerce', 'Wellness UI'],
     link: 'https://walex-omega.vercel.app/'
   },
@@ -52,7 +61,7 @@ export const PROJECTS: Project[] = [
     title: 'Astra Athletics',
     category: 'Premier NIL & Athlete Platform',
     description: 'The premier event and digital platform connecting elite student athletes and transfer portal prospects to NIL earning opportunities and brand partnerships.',
-    imageUrl: 'https://images.unsplash.com/photo-1517649763962-0c623266ddc0?auto=format&fit=crop&q=80&w=1600',
+    imageUrl: '/src/assets/images/project_astra_athletics_1796565298298.jpg',
     tags: ['Astra NIL', 'Student Athletes', 'Transfer Portal', 'Sports Media'],
     link: 'https://raymond-khaki.vercel.app/'
   }
@@ -135,16 +144,96 @@ export const EXPERIENCES: Experience[] = [
   }
 ];
 
+export const WORKFLOW_STEPS = [
+  {
+    step: '01',
+    title: 'STRATEGY FIRST',
+    description: 'We align on goals, audience, conversion paths, and creative direction before writing code.'
+  },
+  {
+    step: '02',
+    title: 'INTERFACE ARCHITECTURE',
+    description: 'Designing intuitive design systems, high-fidelity prototypes, and component hierarchies tuned for speed.'
+  },
+  {
+    step: '03',
+    title: 'FULL-STACK EXECUTION',
+    description: 'Engineering responsive React frontends, robust APIs, and optimized database pipelines built to scale seamlessly.'
+  },
+  {
+    step: '04',
+    title: 'PERFORMANCE & LAUNCH',
+    description: 'Lighthouse 95+ speed auditing, Core Web Vitals refinement, SEO indexing, and production deployment.'
+  }
+];
+
+export const FAQS = [
+  {
+    question: 'WHAT SERVICES DO YOU OFFER?',
+    answer: 'I specialize in modern frontend engineering (React, Next.js, TypeScript, Tailwind CSS), full-stack architectures (PostgreSQL, Node.js), custom UI/UX design systems, and Google AdSense / SEO monetization optimization.'
+  },
+  {
+    question: 'HOW DO WE SCOPE A PROJECT TOGETHER?',
+    answer: 'Every engagement begins with a focused discovery call to map goals, architecture, and visual direction. Whether you need a rapid high-impact launch or a comprehensive full-stack web platform, we tailor a milestone roadmap around your timeline.'
+  },
+  {
+    question: 'HOW SOON CAN I EXPECT RESULTS?',
+    answer: 'Standard projects typically ship within 2 to 4 weeks. Milestone previews and staging links are delivered weekly so you can test features and provide feedback in real time.'
+  },
+  {
+    question: 'DO YOU OFFER CUSTOM PACKAGES?',
+    answer: 'Yes! Every project can be scoped to your exact milestones, whether you need a dedicated monthly sprint, component library development, or an end-to-end web build.'
+  }
+];
+
+export const PRICING_PLANS = [
+  {
+    id: 'standard',
+    title: 'STANDARD PLAN',
+    price: '$1,500',
+    unit: '/ project',
+    badge: 'Fast Turnaround',
+    description: 'Ideal for lean teams or startups needing clean, fast design and engineering delivery for websites or branding assets.',
+    features: [
+      'YOU PROVIDE THE WIREFRAME OR BRIEF',
+      'VISUAL DESIGN USING FIGMA & CODE',
+      'FOCUSED ON WEBSITE OR BRANDING ONLY',
+      'WEEKDAY TURNAROUND (MON-FRI)',
+      'CORE WEB VITALS 95+ AUDIT',
+      '14 DAYS DEDICATED BUG WARRANTY'
+    ],
+    deliveryTime: '2-4 Weeks',
+    isDark: false
+  },
+  {
+    id: 'premium',
+    title: 'PREMIUM PLAN',
+    price: 'STARTING AT $3,500',
+    unit: '',
+    badge: 'Full Production',
+    description: 'A complete design and engineering experience — tailored strategy, polished visuals, full-stack database, and flexible collaboration throughout the process.',
+    features: [
+      'HELP SHAPING YOUR WIREFRAME OR BRIEF',
+      'CUSTOM DESIGN FOR WEBSITE, BRAND, OR LOGO',
+      'HIGH-FIDELITY MOCKUPS & PRODUCTION REACT',
+      'DEDICATED WEEKDAY FOCUS & DEEPER INVOLVEMENT',
+      'POSTGRESQL / API DATABASE ENGINEERING',
+      'SEO OPTIMIZATION & GOOGLE ADSENSE INTEGRATION'
+    ],
+    deliveryTime: '4-6 Weeks',
+    isDark: true
+  }
+];
+
 export const DANIEL_CONTEXT = `
 You are Daniel Samuel's AI assistant. Daniel is a creative Web Developer and Frontend Engineer with 5+ years of experience in graphic design and web development. 
-His portfolio includes Israel Amedu, CAIH Group, Queue Receipts, SmileCraft Clinic, MatchaNova (artisanal matcha brand), and Astra Athletics (premier NIL athlete platform).
+His portfolio includes Israel Amedu, 1031 Matcha (1031matcha.net), CAIH Group, Queue Receipts, SmileCraft Clinic, MatchaNova, and Astra Athletics (premier NIL athlete platform).
 His motto: "Every design tells a story, and every story deserves to be told beautifully."
 Provide info about his works and services (Web Development, UI/UX, SEO, and Google AdSense).
 Socials:
 - Instagram: @yourtchguy
 - TikTok: @yourtchguy
 - LinkedIn: Daniel Samuel
-*/
 `;export const BLOG_POSTS: BlogPost[] = [
   {
     id: 15,

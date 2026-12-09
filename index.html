@@ -37,9 +37,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   
   <!-- Primary Meta Tags -->
-  <title>Daniel Samuel | Global Tech Insights & Elite Frontend Architecture</title>
+  <title>yourtchguy | Daniel Samuel | Digital Experiences & Web Architecture</title>
   <link rel="icon" href="/favicon.svg" sizes="any" type="image/svg+xml">
-  <meta name="title" content="Daniel Samuel | Global Tech Insights & Elite Frontend Architecture">
+  <meta name="title" content="yourtchguy | Daniel Samuel | Digital Experiences & Web Architecture">
   <meta name="description" content="Deep tech analysis, hardware engineering reviews, and elite custom web development architectures. Discover the intersection of high-performance logic and visual aesthetics.">
   <meta name="keywords" content="Tech Blog, Software Engineering, Frontend Architect, React Performance, UI/UX Design Systems, Tech hardware Reviews, Daniel Samuel, Full Stack Developer, London Tech consultant">
   <meta name="author" content="Daniel Samuel">
@@ -130,27 +130,41 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;600;800&family=Space+Grotesk:wght@300;500;700;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;0,900;1,700;1,900&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #FFFFFF; /* Crisp White */
-      --fg: #0F211D; /* Deep Forest Dark Green */
-      --accent: #2D5A27; /* Forest Emerald Green */
-      --highlight: #D4FF3F; /* Electric Lime Green */
-      --border: rgba(45, 90, 39, 0.12);
+      --bg: #EFECE6;
+      --fg: #111418;
+      --accent: #FF4D12;
+      --dark: #0D0F12;
+      --border: rgba(17, 20, 24, 0.1);
+    }
+    html {
+      scroll-behavior: smooth;
     }
     body {
       background-color: var(--bg);
       color: var(--fg);
-      font-family: 'Inter', 'Plus Jakarta Sans', sans-serif;
+      font-family: 'Plus Jakarta Sans', sans-serif;
       overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
     }
+    .font-condensed {
+      font-family: 'Barlow Condensed', sans-serif;
+    }
     .font-heading {
-      font-family: 'Space Grotesk', sans-serif;
+      font-family: 'Barlow Condensed', sans-serif;
+      letter-spacing: -0.02em;
     }
     .font-display {
       font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .font-mono {
+      font-family: 'JetBrains Mono', monospace;
+      font-variant-numeric: tabular-nums;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
     }
     .noise {
       position: fixed;
@@ -159,16 +173,16 @@
       width: 100%;
       height: 100%;
       z-index: 9999;
-      opacity: 0.03;
+      opacity: 0.02;
       pointer-events: none;
       background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
     }
     .cursor-glow {
-      width: 800px;
-      height: 800px;
+      width: 720px;
+      height: 720px;
       background: radial-gradient(circle, 
-        rgba(45, 90, 39, 0.18) 0%, 
-        rgba(212, 255, 63, 0.09) 35%, 
+        rgba(255, 77, 18, 0.1) 0%, 
+        rgba(255, 120, 60, 0.03) 35%, 
         rgba(255, 255, 255, 0) 70%
       );
       position: fixed;
@@ -180,26 +194,16 @@
       transform: translate(-50%, -50%);
       will-change: transform;
     }
-    .vertical-text {
-      writing-mode: vertical-rl;
-      text-orientation: mixed;
-    }
-    .shimmer-green {
-      background: linear-gradient(90deg, var(--fg) 0%, var(--accent) 50%, var(--fg) 100%);
-      background-size: 200% auto;
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      animation: shimmer 4s linear infinite;
-    }
-    .shimmer-blue {
-      background: linear-gradient(90deg, var(--fg) 0%, var(--accent) 50%, var(--fg) 100%);
-      background-size: 200% auto;
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      animation: shimmer 4s linear infinite;
-    }
-    @keyframes shimmer {
-      to { background-position: 200% center; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .cursor-glow {
+        display: none;
+      }
     }
   </style>
 </head>

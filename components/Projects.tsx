@@ -1,132 +1,222 @@
-
-import React, { useRef, useEffect, useState } from 'react';
+import React, { useState } from 'react';
+import { motion } from 'motion/react';
+import { ArrowUpRight } from 'lucide-react';
 import { PROJECTS } from '../constants';
+import { ASSETS } from '../src/assets';
 
 const Projects: React.FC = () => {
-  return (
-    <div className="relative w-full bg-white">
-      {/* Reduced vertical space and removed the 'Selected Case Studies' label as per user request to tighten the layout */}
-      <div className="px-6 md:px-12 lg:px-20 pt-4 md:pt-8 mb-8 md:mb-12">
-        <div className="max-w-5xl">
-          <div className="text-5xl md:text-[clamp(4rem,10vw,8rem)] lg:text-[12vw] font-heading font-black text-[#0F211D] leading-[1.0] md:leading-[0.95] lg:leading-[0.9] tracking-tighter">
-            THE <br/><span className="text-[#2D5A27] italic">ARCHIVE.</span>
-          </div>
-        </div>
-      </div>
-      
-      {/* Stacked Projects with Minimize Effect */}
-      <div className="flex flex-col gap-[5vh] md:gap-[10vh] pb-[10vh] md:pb-[20vh]">
-        {PROJECTS.map((project, idx) => (
-          <MinimizeProjectCard key={project.id} project={project} index={idx} />
-        ))}
-      </div>
+  const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
+  const [featureImgFailed, setFeatureImgFailed] = useState(false);
 
-      <div className="mt-16 md:mt-32 px-6 md:px-20 flex justify-center pb-32 md:pb-64">
-        <a 
-          href="mailto:danielsamuel1662@gmail.com" 
-          className="group relative px-12 md:px-20 py-8 md:py-10 overflow-hidden rounded-full border border-stone-200 hover:border-[#2D5A27] transition-all duration-700 block text-center"
+  // Curated Obsidian-to-Graphite stack shades complementing #EFECE6 & #FF4D12
+  const cardColors = [
+    '#111418',
+    '#161A20',
+    '#1A1F26',
+    '#13171D',
+    '#181D24',
+    '#12151B',
+    '#15191F',
+  ];
+
+  const markImageFailed = (id: string) => {
+    setFailedImages((prev) => ({ ...prev, [id]: true }));
+  };
+
+  return (
+    <div className="bg-[#EFECE6] text-[#111418] py-20 md:py-28 px-6 md:px-12 lg:px-16 overflow-visible select-none">
+      <div className="max-w-[1440px] mx-auto space-y-12 lg:space-y-16">
+        {/* Section Header */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.25 }}
+          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+          className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-black/10 pb-8"
         >
-           <span className="relative z-10 text-[12px] md:text-[14px] font-black uppercase tracking-[0.4em] md:tracking-[0.6em] text-[#0F211D] group-hover:text-white">Start a New Project</span>
-           <div className="absolute inset-0 bg-[#0F211D] translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-out"></div>
-        </a>
-      </div>
-    </div>
-  );
-};
+          <div className="space-y-2">
+            <span className="font-mono text-xs tracking-[0.2em] uppercase text-[#FF4D12] block font-semibold">
+              03 · Selected Works
+            </span>
+            <h2
+              className="font-heading font-black tracking-tighter uppercase leading-[0.9]"
+              style={{
+                fontSize: 'clamp(2.75rem, 5.5vw, 5.25rem)',
+                textWrap: 'balance',
+              }}
+            >
+              Our Signature
+            </h2>
+          </div>
+          <p className="text-sm text-slate-600 max-w-sm leading-relaxed">
+            Production client platforms built across fintech, healthcare, enterprise advisory, sports media, and digital commerce.
+          </p>
+        </motion.div>
 
-const MinimizeProjectCard: React.FC<{ project: any; index: number }> = ({ project, index }) => {
-  const cardRef = useRef<HTMLDivElement>(null);
-  const [scale, setScale] = useState(1);
-  const [opacity, setOpacity] = useState(1);
+        {/* Iconic Typographic Statement: WO [Image] RK */}
+        <div className="flex items-center justify-between gap-4 sm:gap-8 select-none py-2 overflow-hidden">
+          <motion.span
+            initial={{ opacity: 0, x: -32 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, amount: 0.35 }}
+            transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+            className="font-heading font-black text-[22vw] leading-none tracking-tighter text-[#111418]"
+          >
+            WO
+          </motion.span>
 
-  useEffect(() => {
-    const handleScroll = () => {
-      if (!cardRef.current) return;
-      
-      const rect = cardRef.current.getBoundingClientRect();
-      const viewportHeight = window.innerHeight;
-      
-      if (rect.top < 100) {
-        const progress = Math.min(Math.max((100 - rect.top) / viewportHeight, 0), 1);
-        const newScale = 1 - (progress * 0.1); 
-        const newOpacity = 1 - (progress * 0.2); 
-        setScale(newScale);
-        setOpacity(newOpacity);
-      } else {
-        setScale(1);
-        setOpacity(1);
-      }
-    };
-
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
-  return (
-    <div 
-      ref={cardRef}
-      className="sticky top-16 md:top-24 w-full px-4 md:px-8 lg:px-10 h-[75vh] md:h-[85vh] flex items-center justify-center pointer-events-none"
-      style={{
-        zIndex: index + 1,
-      }}
-    >
-      <div 
-        className="relative w-full max-w-[1400px] h-full rounded-[2rem] md:rounded-[3rem] lg:rounded-[4rem] overflow-hidden bg-[#0F211D] shadow-[0_30px_60px_-15px_rgba(15,33,29,0.35)] border border-white/10 pointer-events-auto cursor-pointer transition-transform duration-300 ease-out origin-center"
-        style={{
-          transform: `scale(${scale})`,
-          opacity: opacity,
-        }}
-        onClick={() => window.open(project.link, '_blank')}
-      >
-        <div className="absolute inset-0 w-full h-full">
-          <img 
-            src={project.imageUrl} 
-            alt={project.title}
-            className="w-full h-full object-cover grayscale opacity-40 md:opacity-60 hover:grayscale-0 hover:opacity-100 transition-all duration-1000 scale-105 hover:scale-100"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#0F211D] via-[#0F211D]/40 md:via-[#0F211D]/20 to-transparent"></div>
-        </div>
-
-        <div className="absolute bottom-0 left-0 w-full p-6 md:p-12 lg:p-20 flex flex-col md:flex-row items-end justify-between gap-6 md:gap-10">
-          <div className="space-y-4 md:space-y-6 max-w-2xl">
-            <div className="flex items-center gap-4">
-              <span className="text-[9px] md:text-[10px] font-black text-[#D4FF3F] tracking-[0.4em] md:tracking-[0.5em] uppercase">{project.category}</span>
-              <div className="h-px w-6 md:w-8 bg-[#D4FF3F]/40"></div>
-            </div>
-            
-            <h3 className="text-4xl md:text-6xl lg:text-[8vw] font-heading font-black text-white leading-[0.9] lg:leading-[0.8] tracking-tighter">
-              {project.title.toUpperCase()}
-            </h3>
-            
-            <p className="text-base md:text-lg lg:text-xl font-medium text-white/80 max-w-lg leading-relaxed">
-              {project.description}
-            </p>
-
-            <div className="flex flex-wrap gap-2">
-              {project.tags.map((tag: string) => (
-                <span key={tag} className="text-[8px] md:text-[9px] font-black uppercase tracking-widest px-3 md:px-4 py-1.5 border border-white/10 text-white/50 rounded-full bg-white/5 backdrop-blur-md">
-                  {tag}
+          {/* Center Portrait Showcase */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.9 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true, amount: 0.35 }}
+            transition={{ duration: 0.7, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
+            whileHover={{ scale: 1.03 }}
+            className="relative flex-1 max-w-[280px] sm:max-w-[400px] h-[17vw] min-h-[110px] max-h-[240px] rounded-2xl sm:rounded-3xl overflow-hidden shadow-xl bg-[#111418] transition-shadow"
+          >
+            {!featureImgFailed ? (
+              <img
+                src={ASSETS.images.workFeature}
+                alt="yourtchguy — Daniel Samuel"
+                referrerPolicy="no-referrer"
+                onError={() => setFeatureImgFailed(true)}
+                className="w-full h-full object-cover object-[center_20%]"
+              />
+            ) : (
+              <div className="w-full h-full bg-[#111418] flex items-center justify-center">
+                <span className="font-heading font-black text-xl uppercase text-white/70">
+                  yourtchguy
                 </span>
-              ))}
-            </div>
-          </div>
+              </div>
+            )}
+          </motion.div>
 
-          <div className="group/btn flex items-center gap-4 md:gap-6 pb-2 self-start md:self-end">
-            <div className="flex flex-col items-end">
-                <span className="text-[10px] md:text-[11px] font-black uppercase tracking-[0.4em] md:tracking-[0.5em] text-white">View Project</span>
-                <span className="text-[8px] font-bold text-[#D4FF3F] tracking-widest uppercase opacity-0 group-hover/btn:opacity-100 transition-opacity hidden md:block">Launch live site</span>
-            </div>
-            <div className="w-12 h-12 md:w-16 md:h-16 rounded-full bg-[#2D5A27] flex items-center justify-center text-white transition-all duration-500 group-hover/btn:scale-110 group-hover/btn:bg-[#D4FF3F] group-hover/btn:text-[#0F211D] shadow-2xl">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" className="md:w-6 md:h-6">
-                <line x1="7" y1="17" x2="17" y2="7"></line>
-                <polyline points="7 7 17 7 17 17"></polyline>
-              </svg>
-            </div>
-          </div>
+          <motion.span
+            initial={{ opacity: 0, x: 32 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, amount: 0.35 }}
+            transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+            className="font-heading font-black text-[22vw] leading-none tracking-tighter text-[#111418]"
+          >
+            RK
+          </motion.span>
         </div>
 
-        <div className="absolute top-6 right-8 md:top-10 md:right-12 text-[15vw] md:text-[10vw] font-heading font-black text-white/5 leading-none select-none pointer-events-none">
-          0{index + 1}
+        {/* Sticky Layered Portfolio Deck */}
+        <div className="relative pt-4 pb-16">
+          {PROJECTS.map((project, idx) => {
+            const topOffset = 92 + idx * 20;
+            const bgColor = cardColors[idx % cardColors.length];
+            const indexLabel = `${String(idx + 1).padStart(2, '0')} / ${String(PROJECTS.length).padStart(2, '0')}`;
+
+            return (
+              <div
+                key={project.id}
+                id={`work-card-${project.id}`}
+                className="sticky w-full rounded-3xl sm:rounded-[2.5rem] overflow-hidden p-6 sm:p-10 md:p-12 shadow-[0_30px_65px_-15px_rgba(0,0,0,0.45)] border border-white/10 mb-16 sm:mb-24 last:mb-0 group/card"
+                style={{
+                  backgroundColor: bgColor,
+                  top: `${topOffset}px`,
+                  zIndex: idx + 10,
+                }}
+              >
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+                  {/* Left Column: Clean Unboxed Editorial Metadata & Title */}
+                  <motion.div
+                    initial={{ opacity: 0, y: 18 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.25 }}
+                    transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
+                    className="lg:col-span-5 space-y-5 text-white"
+                  >
+                    <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-white/65 tabular-nums">
+                      <span className="text-[#FF4D12] font-semibold">{indexLabel}</span>
+                      <span aria-hidden="true">·</span>
+                      <span>{project.category}</span>
+                    </div>
+
+                    <h3
+                      className="font-heading font-black uppercase tracking-tighter leading-[0.9] text-white"
+                      style={{
+                        fontSize: 'clamp(2.25rem, 4vw, 3.75rem)',
+                        textWrap: 'balance',
+                      }}
+                    >
+                      {project.title}
+                    </h3>
+
+                    <p className="text-sm sm:text-[15px] text-white/80 leading-relaxed max-w-md">
+                      {project.description}
+                    </p>
+
+                    <p className="text-xs font-mono text-white/55 tracking-wide pt-1">
+                      {project.tags.join(' · ')}
+                    </p>
+
+                    <div className="pt-3">
+                      <motion.a
+                        whileHover={{ scale: 1.03 }}
+                        whileTap={{ scale: 0.97 }}
+                        href={project.link}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="group/btn inline-flex items-center gap-3 bg-white text-[#111418] hover:bg-[#FF4D12] hover:text-white rounded-full py-2.5 pl-6 pr-2.5 text-xs font-bold uppercase tracking-wider transition-all duration-200 shadow-lg whitespace-nowrap shrink-0"
+                      >
+                        <span>Visit Live Platform</span>
+                        <span className="w-7 h-7 rounded-full bg-[#FF4D12] text-white flex items-center justify-center transition-all duration-200 group-hover/btn:bg-white group-hover/btn:text-[#FF4D12] group-hover/btn:rotate-45">
+                          <ArrowUpRight className="w-3.5 h-3.5" />
+                        </span>
+                      </motion.a>
+                    </div>
+                  </motion.div>
+
+                  {/* Right Column: Visual Showcase Frame */}
+                  <motion.div
+                    initial={{ opacity: 0, scale: 0.97 }}
+                    whileInView={{ opacity: 1, scale: 1 }}
+                    viewport={{ once: true, amount: 0.25 }}
+                    transition={{ duration: 0.6, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
+                    className="lg:col-span-7"
+                  >
+                    <a
+                      href={project.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="block w-full aspect-[16/10] rounded-2xl sm:rounded-3xl overflow-hidden shadow-xl border border-white/10 relative group/img bg-[#0D0F12]"
+                    >
+                      {!failedImages[project.id] ? (
+                        <img
+                          src={project.imageUrl}
+                          alt={`${project.title} — ${project.category}`}
+                          referrerPolicy="no-referrer"
+                          onError={() => markImageFailed(project.id)}
+                          className="w-full h-full object-cover transform group-hover/img:scale-[1.04] transition-transform duration-700 ease-out"
+                        />
+                      ) : (
+                        <div className="w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-[#1B2027] to-[#0D0F12] p-8 text-center">
+                          <span className="font-heading font-black text-3xl uppercase text-white">
+                            {project.title}
+                          </span>
+                          <span className="text-xs font-mono text-white/60 mt-2">
+                            {project.category}
+                          </span>
+                        </div>
+                      )}
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-transparent pointer-events-none" />
+                      <div className="absolute bottom-4 left-5 right-5 flex items-center justify-between text-white text-xs font-mono z-10">
+                        <span className="font-semibold uppercase tracking-wider">
+                          {project.title}
+                        </span>
+                        <span className="text-white/75 inline-flex items-center gap-1 group-hover/img:text-[#FF4D12] transition-colors">
+                          Open Live <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover/img:translate-x-0.5 group-hover/img:-translate-y-0.5" />
+                        </span>
+                      </div>
+                    </a>
+                  </motion.div>
+                </div>
+              </div>
+            );
+          })}
         </div>
       </div>
     </div>

@@ -1,150 +1,150 @@
-import React, { useRef } from 'react';
-import { motion, useInView } from 'motion/react';
-import { ArrowUpRight } from 'lucide-react';
+import React, { useState, useRef } from 'react';
+import { motion, useScroll, useTransform } from 'motion/react';
+import { ArrowUpRight, ArrowDownRight } from 'lucide-react';
+import { ASSETS } from '../src/assets';
 
-/* ---------------- WordsPullUp ---------------- */
-interface WordsPullUpProps {
-  text: string;
-  className?: string;
-  showAsterisk?: boolean;
-  style?: React.CSSProperties;
-}
-
-export const WordsPullUp: React.FC<WordsPullUpProps> = ({ 
-  text, 
-  className = "", 
-  showAsterisk = false, 
-  style 
-}) => {
-  const ref = useRef<HTMLDivElement>(null);
-  const isInView = useInView(ref, { once: true });
-  const words = text.split(" ");
-
-  return (
-    <div ref={ref} className={`inline-flex flex-wrap ${className}`} style={style}>
-      {words.map((word, i) => {
-        const isLast = i === words.length - 1;
-        return (
-          <motion.span
-            key={i}
-            initial={{ y: 40, opacity: 0 }}
-            animate={isInView ? { y: 0, opacity: 1 } : {}}
-            transition={{ duration: 0.8, delay: i * 0.1, ease: [0.16, 1, 0.3, 1] }}
-            className="inline-block relative"
-            style={{ marginRight: isLast ? 0 : "0.25em" }}
-          >
-            {word}
-            {showAsterisk && isLast && (
-              <span className="absolute top-[0.6em] -right-[0.25em] text-[0.3em] text-[#D4FF3F] font-light">*</span>
-            )}
-          </motion.span>
-        );
-      })}
-    </div>
-  );
-};
-
-/* ---------------- Hero ---------------- */
 const Hero: React.FC = () => {
-  const scrollIntoSection = (e: React.MouseEvent<HTMLButtonElement>, id: string) => {
-    e.preventDefault();
+  const [imgError, setImgError] = useState(false);
+  const heroRef = useRef<HTMLElement>(null);
+
+  const { scrollYProgress } = useScroll({
+    target: heroRef,
+    offset: ['start start', 'end start'],
+  });
+
+  const portraitY = useTransform(scrollYProgress, [0, 1], ['0%', '14%']);
+  const portraitScale = useTransform(scrollYProgress, [0, 1], [1, 1.08]);
+  const lockupY = useTransform(scrollYProgress, [0, 1], ['0%', '-10%']);
+  const lockupOpacity = useTransform(scrollYProgress, [0, 0.75], [1, 0.15]);
+
+  const scrollTo = (id: string) => {
     const elem = document.getElementById(id);
     if (elem) {
-      const offset = 80;
-      const elementPosition = elem.getBoundingClientRect().top;
-      const offsetPosition = elementPosition + window.pageYOffset - offset;
-      window.scrollTo({
-        top: offsetPosition,
-        behavior: 'smooth'
-      });
+      elem.scrollIntoView({ behavior: 'smooth' });
     }
   };
 
+  const openContact = () => {
+    window.dispatchEvent(new CustomEvent('open-contact-modal'));
+  };
+
   return (
-    <section className="relative w-full h-[95vh] md:h-screen min-h-[600px] bg-white px-4 md:px-8 lg:px-12 pt-28 pb-6 overflow-hidden">
-      <div className="relative h-full w-full overflow-hidden rounded-[2rem] bg-[#0F211D] shadow-2xl border border-white/10">
-        
-        {/* Background Cinematic Video Loop */}
-        <video
-          autoPlay
-          loop
-          muted
-          playsInline
-          preload="none"
-          className="absolute inset-0 h-full w-full object-cover opacity-85 select-none pointer-events-none"
-          src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260405_170732_8a9ccda6-5cff-4628-b164-059c500a2b41.mp4"
-        />
+    <section
+      ref={heroRef}
+      className="relative w-full h-screen min-h-[680px] bg-[#0D0F12] text-white flex flex-col justify-between pt-28 pb-10 md:pb-14 px-6 md:px-12 lg:px-16 overflow-hidden select-none"
+    >
+      {/* Subtle Ambient Accent Glow */}
+      <motion.div
+        animate={{ opacity: [0.65, 1, 0.65], scale: [1, 1.05, 1] }}
+        transition={{ duration: 8, repeat: Infinity, ease: 'easeInOut' }}
+        className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[900px] h-[900px] bg-[radial-gradient(circle_at_center,rgba(255,77,18,0.12),transparent_70%)] pointer-events-none blur-3xl z-0"
+      />
 
-        {/* Procedural High-Fidelity Noise Overlay (Sharp, lightweight vector noise) */}
-        <div 
-          className="pointer-events-none absolute inset-0 opacity-[0.06] mix-blend-overlay"
-          style={{
-            backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E")`
-          }}
-        />
+      {/* Fullscreen Hero Portrait with Subtle Scroll Parallax */}
+      <motion.div
+        style={{ y: portraitY, scale: portraitScale }}
+        className="absolute inset-0 w-full h-full pointer-events-none z-0 overflow-hidden bg-[#0D0F12] will-change-transform"
+      >
+        {!imgError ? (
+          <motion.img
+            initial={{ scale: 1.06, opacity: 0 }}
+            animate={{ scale: 1, opacity: 1 }}
+            transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
+            src={ASSETS.images.heroPortrait}
+            alt="yourtchguy — Daniel Samuel"
+            referrerPolicy="no-referrer"
+            onError={() => setImgError(true)}
+            className="w-full h-full object-cover object-[center_20%] md:object-[center_14%]"
+          />
+        ) : (
+          <div className="w-full h-full bg-gradient-to-br from-[#171B21] via-[#0D0F12] to-[#1E130F]" />
+        )}
+        {/* Measured scrim keeping upper portrait bright and lower editorial lockup legible */}
+        <div className="absolute inset-0 bg-gradient-to-t from-[#0D0F12] via-[#0D0F12]/45 to-black/30 pointer-events-none" />
+      </motion.div>
 
-        {/* Ambient Overlay Vignette Gradients */}
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0F211D]/90 via-transparent to-[#0F211D]/40" />
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#0F211D]/55 via-transparent to-transparent hidden md:block" />
+      {/* Top Spacer for Fixed Header */}
+      <div className="relative z-10" />
 
-        {/* Active Availability Tag floating overlay */}
-        <div className="absolute left-6 top-8 sm:left-10 sm:top-10 z-20">
-          <motion.div 
-            initial={{ opacity: 0, x: -10 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8, delay: 0.3 }}
-            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-white/10 bg-[#0F211D]/60 backdrop-blur-md"
+      {/* Lower Editorial Lockup */}
+      <motion.div
+        style={{ y: lockupY, opacity: lockupOpacity }}
+        className="relative z-20 max-w-[1440px] w-full mx-auto mt-auto will-change-transform"
+      >
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 border-t border-white/15 pt-6">
+          <div className="max-w-xl space-y-4">
+            <motion.p
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.55, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
+              className="font-mono text-xs uppercase tracking-[0.2em] text-white/75"
+            >
+              Daniel Samuel <span aria-hidden="true">·</span> Lagos, Nigeria
+            </motion.p>
+
+            <motion.h1
+              initial={{ opacity: 0, y: 22 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
+              className="font-heading font-black uppercase text-white tracking-tight leading-[0.95]"
+              style={{
+                fontSize: 'clamp(2.25rem, 4.4vw, 4rem)',
+                textWrap: 'balance',
+              }}
+            >
+              Impactful web architecture &amp; visual craft for brands that refuse to blend in.
+            </motion.h1>
+
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.32, ease: [0.16, 1, 0.3, 1] }}
+              className="flex flex-wrap items-center gap-4 pt-2"
+            >
+              <motion.button
+                type="button"
+                whileHover={{ scale: 1.03 }}
+                whileTap={{ scale: 0.97 }}
+                onClick={openContact}
+                className="group inline-flex items-center gap-3 bg-white text-[#111418] hover:bg-[#FF4D12] hover:text-white rounded-full py-2 pl-6 pr-2 text-xs font-bold uppercase tracking-wider transition-all duration-200 shadow-xl whitespace-nowrap shrink-0"
+              >
+                <span>Start a Project</span>
+                <span className="w-7 h-7 rounded-full bg-[#FF4D12] text-white flex items-center justify-center transition-transform duration-200 group-hover:bg-white group-hover:text-[#FF4D12] group-hover:rotate-45">
+                  <ArrowUpRight className="w-3.5 h-3.5" />
+                </span>
+              </motion.button>
+
+              <motion.button
+                type="button"
+                whileHover={{ x: 3 }}
+                whileTap={{ scale: 0.98 }}
+                onClick={() => scrollTo('works')}
+                className="group inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-white/80 hover:text-white py-2.5 px-4 transition-colors whitespace-nowrap shrink-0"
+              >
+                <span>Selected Works</span>
+                <motion.span
+                  animate={{ y: [0, 2, 0] }}
+                  transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
+                  className="inline-flex"
+                >
+                  <ArrowDownRight className="w-4 h-4 text-[#FF4D12]" />
+                </motion.span>
+              </motion.button>
+            </motion.div>
+          </div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.38, ease: [0.16, 1, 0.3, 1] }}
+            className="hidden sm:flex flex-col lg:items-end gap-1 text-xs font-mono text-white/70 shrink-0"
           >
-            <span className="w-2 h-2 rounded-full bg-[#D4FF3F] animate-pulse"></span>
-            <span className="text-[8px] font-mono font-black text-white/80 tracking-[0.25em] uppercase">
-              Web Developer & Designer
-            </span>
+            <span>Frontend Engineering</span>
+            <span>UI/UX Design Systems</span>
+            <span>Full-Stack Delivery</span>
           </motion.div>
         </div>
-
-        {/* Hero Interactive Content Area */}
-        <div className="absolute bottom-0 left-0 right-0 px-6 pb-10 sm:px-10 sm:pb-12 md:px-16 md:pb-16 z-10">
-          <div className="grid grid-cols-12 items-end gap-6 md:gap-10">
-            
-            {/* Giant brand name or title with Word-by-Word Pull Up anim */}
-            <div className="col-span-12 lg:col-span-8">
-            </div>
-
-            {/* Context paragraph & double conversion pill action callouts */}
-            <div className="col-span-12 flex flex-col gap-6 lg:gap-8 pb-3 lg:col-span-4 lg:pb-5">
-              
-              <motion.p
-                initial={{ y: 20, opacity: 0 }}
-                animate={{ y: 0, opacity: 1 }}
-                transition={{ duration: 0.8, delay: 0.5, ease: [0.16, 1, 0.3, 1] }}
-                className="text-white/90 text-base md:text-lg font-medium leading-relaxed max-w-md lg:max-w-none"
-              >
-                I build <span className="text-[#D4FF3F] font-bold">high converting websites</span>. 
-                A frontend & web developer bridging function and aesthetics to maximize user engagement and business impact.
-              </motion.p>
-
-              <motion.div
-                initial={{ y: 20, opacity: 0 }}
-                animate={{ y: 0, opacity: 1 }}
-                transition={{ duration: 0.8, delay: 0.7, ease: [0.16, 1, 0.3, 1] }}
-                className="flex flex-wrap items-center gap-4"
-              >
-                <button
-                  onClick={(e) => scrollIntoSection(e, 'contact')}
-                  className="group inline-flex items-center gap-2 self-start rounded-full bg-[#2D5A27] py-1.5 pl-6 pr-1.5 text-xs font-black uppercase tracking-[0.2em] text-white transition-all duration-300 hover:bg-[#D4FF3F] hover:text-[#0F211D] shadow-lg shadow-green-900/40"
-                >
-                  Join the lab
-                  <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#0F211D] text-[#D4FF3F] transition-transform duration-500 group-hover:scale-105 group-hover:bg-[#142A25] group-hover:text-white">
-                    <ArrowUpRight className="h-4.5 w-4.5 group-hover:rotate-45 transition-transform duration-500" />
-                  </span>
-                </button>
-              </motion.div>
-
-            </div>
-          </div>
-        </div>
-
-      </div>
+      </motion.div>
     </section>
   );
 };

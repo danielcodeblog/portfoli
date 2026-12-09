@@ -10,8 +10,8 @@ export const useAdSenseScript = () => {
     script.async = true;
     script.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3530618396714602';
     script.setAttribute('crossorigin', 'anonymous');
-    script.onerror = (error) => {
-      console.error('AdSense script failed to load:', error);
+    script.onerror = () => {
+      // Gracefully ignore when AdSense is blocked by ad-blockers or sandbox policies
     };
 
     document.head.appendChild(script);
