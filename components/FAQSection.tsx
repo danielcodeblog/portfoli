@@ -27,7 +27,7 @@ const FAQSection: React.FC = () => {
           className="space-y-2 border-b border-black/10 pb-8"
         >
           <span className="font-mono text-xs tracking-[0.2em] uppercase text-[#FF4D12] block font-semibold">
-            06 · FAQ
+            07 · FAQ
           </span>
           <h2
             className="font-heading font-black tracking-tighter uppercase leading-[0.9]"

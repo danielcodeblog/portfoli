@@ -6,6 +6,7 @@ import Header from './components/Header';
 import Hero from './components/Hero';
 import AboutSection from './components/AboutSection';
 import Services from './components/Services';
+import Skills from './components/Skills';
 import Projects from './components/Projects';
 import HowWeWork from './components/HowWeWork';
 import Testimonials from './components/Testimonials';
@@ -72,7 +73,12 @@ const MainLayout: React.FC = () => {
           <Services />
         </section>
 
-        {/* 4. "OUR SIGNATURE WORK" Projects Showcase */}
+        {/* 4. Dark "SKILLS & ENGINEERING" Technical Stack */}
+        <section id="skills">
+          <Skills />
+        </section>
+
+        {/* 5. "OUR SIGNATURE WORK" Projects Showcase */}
         <section id="works">
           <Projects />
         </section>

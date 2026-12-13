@@ -24,7 +24,7 @@ const HowWeWork: React.FC = () => {
               className="space-y-3"
             >
               <span className="font-mono text-xs tracking-[0.2em] uppercase text-[#FF4D12] block font-semibold">
-                04 · Process
+                05 · Process
               </span>
               <h2
                 className="font-heading font-black tracking-tighter uppercase leading-[0.9]"

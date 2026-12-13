@@ -22,6 +22,15 @@ export const PROJECTS: Project[] = [
     link: 'https://1031matcha.net/'
   },
   {
+    id: 'gloryukwenga',
+    title: 'Dr. Glory Ukwenga',
+    category: 'Leadership, Mentorship & Author Platform',
+    description: 'Personal brand, mentorship, and publications platform for Dr. Glory Nneka Ukwenga — pan-African leadership mentor, scholar, and founder of the Africana League.',
+    imageUrl: ASSETS.images.projectGloryUkwenga,
+    tags: ['Personal Brand', 'Mentorship', 'Publications', 'Editorial UI'],
+    link: 'https://gloryukwenga.com/'
+  },
+  {
     id: 'caihgroup',
     title: 'CAIH Group',
     category: 'Corporate & Investment / Global Enterprise',
@@ -111,28 +120,38 @@ export const TESTIMONIALS = [
 ];
 
 export const SKILLS: Skill[] = [
-  { name: 'JavaScript / React', level: 95, category: 'frontend' },
-  { name: 'Next.js', level: 93, category: 'frontend' },
-  { name: 'HTML / CSS', level: 98, category: 'frontend' },
-  { name: 'PostgreSQL / SQL', level: 91, category: 'backend' },
-  { name: 'PHP / MySQL', level: 90, category: 'backend' },
-  { name: 'UI/UX Design', level: 92, category: 'design' },
-  { name: 'SEO Optimization', level: 85, category: 'tools' },
-  { name: 'Project Management', level: 88, category: 'tools' },
+  { name: 'Next.js & React', level: 95, category: 'frontend', detail: 'App Router, SSR, TypeScript & Production UI' },
+  { name: 'PostgreSQL', level: 92, category: 'backend', detail: 'Relational Schemas, Indexing & Query Tuning' },
+  { name: 'SQL Architecture', level: 92, category: 'backend', detail: 'Complex Queries, Migrations & Data Modeling' },
+  { name: 'UI/UX Design', level: 92, category: 'design', detail: 'Figma Design Systems & Conversion Interfaces' },
+  { name: 'Social Media Manager', level: 90, category: 'tools', detail: 'Content Strategy, Campaigns & Brand Growth' },
+  { name: 'SEO & AdSense', level: 89, category: 'tools', detail: 'Technical SEO, Core Web Vitals & Yield' },
 ];
 
 export const EXPERIENCES: Experience[] = [
   {
+    company: 'CAIH Properties',
+    role: 'Web Developer & Social Media Manager',
+    period: '2025 — Present',
+    description: 'Building and maintaining web platforms and property showcases for CAIH Properties while directing social media management, content strategy, and brand growth across digital channels.'
+  },
+  {
+    company: 'yourtchguy',
+    role: 'Frontend Architect & Full-Stack Developer',
+    period: '2025 — Present',
+    description: 'Leading end-to-end architecture and UI/UX engineering for global founders and brands — shipping Next.js, React, PostgreSQL, and SEO-optimized platforms across fintech, healthcare, e-commerce, and digital media.'
+  },
+  {
     company: 'Sleekabyte UK',
-    role: 'Remote Worker',
+    role: 'Web Developer (Remote)',
     period: '2025',
-    description: 'Collaborated with international teams to design and deploy custom WordPress websites for clients in tech. Translated Figma designs into responsive, cross-browser compatible front-end code.'
+    description: 'Collaborated with international teams to design and deploy custom WordPress and frontend web platforms for tech clients. Translated Figma design systems into responsive, cross-browser compatible code.'
   },
   {
     company: 'Freelance',
-    role: 'Web Developer',
+    role: 'Web Developer & UI/UX Designer',
     period: '2020 — 2024',
-    description: 'Specializing in creating responsive, user-friendly websites and web applications. My work involves using modern front-end technologies like React to build seamless interfaces.'
+    description: 'Specialized in building responsive websites and full-stack web applications using React, JavaScript, SQL, PHP/MySQL, and modern UI/UX design systems.'
   }
 ];
 
@@ -219,9 +238,9 @@ export const PRICING_PLANS = [
 
 export const DANIEL_CONTEXT = `
 You are Daniel Samuel's AI assistant. Daniel is a creative Web Developer and Frontend Engineer with 5+ years of experience in graphic design and web development. 
-His portfolio includes Israel Amedu, 1031 Matcha (1031matcha.net), CAIH Group, Queue Receipts, SmileCraft Clinic, and Astra Athletics (premier NIL athlete platform).
+His portfolio includes Israel Amedu, 1031 Matcha (1031matcha.net), Dr. Glory Ukwenga (gloryukwenga.com), CAIH Group, Queue Receipts, SmileCraft Clinic, and Astra Athletics (premier NIL athlete platform).
 His motto: "Every design tells a story, and every story deserves to be told beautifully."
-Provide info about his works and services (Web Development, UI/UX, SEO, and Google AdSense).
+Provide info about his works, tech stack (Next.js, React, TypeScript, PostgreSQL, SQL, PHP, MySQL, Tailwind CSS), and services (Web Development, UI/UX, SEO, and Google AdSense).
 Socials:
 - Instagram: @yourtchguy
 - TikTok: @yourtchguy

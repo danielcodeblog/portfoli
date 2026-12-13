@@ -18,6 +18,7 @@ export interface Skill {
   name: string;
   level: number;
   category: 'frontend' | 'backend' | 'design' | 'tools';
+  detail?: string;
 }
 
 export interface Experience {

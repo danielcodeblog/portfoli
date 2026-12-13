@@ -9,6 +9,7 @@ import projectQueueReceipts from './assets/images/project_queue_receipts_1796565
 import projectSmilecraftClinic from './assets/images/project_smilecraft_clinic_1796565297639.jpg';
 import projectMatchanova from './assets/images/project_matchanova_1796565297387.jpg';
 import projectAstraAthletics from './assets/images/project_astra_athletics_1796565298298.jpg';
+import projectGloryUkwenga from './assets/images/project_glory_ukwenga_1797098905606.jpg';
 
 export const ASSETS = {
   images: {
@@ -31,5 +32,6 @@ export const ASSETS = {
     projectSmilecraftClinic,
     projectMatchanova,
     projectAstraAthletics,
+    projectGloryUkwenga,
   }
 };

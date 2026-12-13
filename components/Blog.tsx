@@ -135,7 +135,7 @@ const Blog: React.FC = () => {
         >
           <div className="space-y-2">
             <span className="font-mono text-xs uppercase tracking-[0.2em] text-[#FF4D12] font-semibold block">
-              07 · Articles &amp; Essays
+              08 · Articles &amp; Essays
             </span>
             <h2
               className="font-heading font-black tracking-tighter text-[#111418] uppercase leading-[0.9]"

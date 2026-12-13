@@ -33,7 +33,7 @@ const Testimonials: React.FC = () => {
         >
           <div className="space-y-2">
             <span className="font-mono text-xs tracking-[0.2em] uppercase text-[#FF4D12] block font-semibold">
-              05 · Client Testimonials
+              06 · Client Testimonials
             </span>
             <h2
               className="font-heading font-black tracking-tighter uppercase leading-[0.9]"

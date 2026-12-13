@@ -99,7 +99,7 @@ const Hero: React.FC = () => {
                 textWrap: 'balance',
               }}
             >
-              Impactful web architecture &amp; visual craft for brands that refuse to blend in.
+              Building Web Systems for Companies.
             </motion.h1>
 
             <motion.div
