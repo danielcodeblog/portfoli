@@ -78,7 +78,7 @@ const Hero: React.FC = () => {
         style={{ y: lockupY, opacity: lockupOpacity }}
         className="relative z-20 max-w-[1440px] w-full mx-auto mt-auto will-change-transform"
       >
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 border-t border-white/15 pt-6">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pt-6">
           <div className="max-w-xl space-y-4">
             <motion.p
               initial={{ opacity: 0, y: 14 }}
