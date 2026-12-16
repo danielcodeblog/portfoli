@@ -39,7 +39,7 @@ const HowWeWork: React.FC = () => {
             </motion.div>
 
             {/* Interactive Step Selector Rows */}
-            <div className="divide-y divide-white/10 border-t border-b border-white/10">
+            <div className="space-y-1">
               {WORKFLOW_STEPS.map((step, idx) => {
                 const isActive = activeStepIndex === idx;
                 return (
@@ -97,7 +97,7 @@ const HowWeWork: React.FC = () => {
             transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
             className="lg:col-span-6 flex items-center justify-center"
           >
-            <div className="relative w-80 h-80 sm:w-96 sm:h-96 md:w-[420px] md:h-[420px] rounded-full flex items-center justify-center p-8 bg-[#15181E] border border-white/10 shadow-2xl">
+            <div className="relative w-80 h-80 sm:w-96 sm:h-96 md:w-[420px] md:h-[420px] rounded-full flex items-center justify-center p-8 bg-[#15181E] shadow-2xl">
               <svg
                 className="absolute inset-0 w-full h-full -rotate-90 pointer-events-none"
                 viewBox="0 0 100 100"

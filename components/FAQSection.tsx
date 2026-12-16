@@ -24,7 +24,7 @@ const FAQSection: React.FC = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.25 }}
           transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-          className="space-y-2 border-b border-black/10 pb-8"
+          className="space-y-2 pb-4"
         >
           <span className="font-mono text-xs tracking-[0.2em] uppercase text-[#FF4D12] block font-semibold">
             07 · FAQ
@@ -53,7 +53,7 @@ const FAQSection: React.FC = () => {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.2 }}
                   transition={{ duration: 0.5, delay: idx * 0.06, ease: [0.16, 1, 0.3, 1] }}
-                  className="bg-white rounded-2xl border border-black/10 overflow-hidden shadow-sm hover:shadow-md transition-shadow"
+                  className="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-shadow"
                 >
                   <button
                     type="button"
@@ -65,10 +65,10 @@ const FAQSection: React.FC = () => {
                       {item.question}
                     </span>
                     <div
-                      className={`w-9 h-9 rounded-full border flex items-center justify-center shrink-0 transition-colors ${
+                      className={`w-9 h-9 rounded-full flex items-center justify-center shrink-0 transition-colors ${
                         isOpen
-                          ? 'border-[#FF4D12] bg-[#FF4D12] text-white'
-                          : 'border-black/15 text-[#111418] group-hover:border-[#FF4D12] group-hover:text-[#FF4D12]'
+                          ? 'bg-[#FF4D12] text-white'
+                          : 'bg-stone-100 text-[#111418] group-hover:bg-[#FF4D12]/15 group-hover:text-[#FF4D12]'
                       }`}
                     >
                       <motion.span
@@ -90,7 +90,7 @@ const FAQSection: React.FC = () => {
                         transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
                         className="overflow-hidden"
                       >
-                        <div className="px-6 sm:px-7 pb-6 pt-0 border-t border-black/5">
+                        <div className="px-6 sm:px-7 pb-6 pt-0">
                           <p className="text-sm sm:text-[15px] text-slate-600 leading-relaxed pt-4">
                             {item.answer}
                           </p>

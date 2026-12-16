@@ -189,7 +189,7 @@ const FooterSection: React.FC = () => {
         </div>
 
         {/* Bottom Copyright Strip */}
-        <div className="flex flex-col sm:flex-row justify-between items-center text-xs font-mono tracking-wider pt-6 border-t border-white/20 text-white/85">
+        <div className="flex flex-col sm:flex-row justify-between items-center text-xs font-mono tracking-wider pt-6 text-white/85">
           <p>&copy; 2026 yourtchguy · Daniel Samuel</p>
           <p className="mt-2 sm:mt-0">Lagos, Nigeria</p>
         </div>

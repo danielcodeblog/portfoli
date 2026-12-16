@@ -86,7 +86,7 @@ const Hero: React.FC = () => {
               transition={{ duration: 0.55, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
               className="font-mono text-xs uppercase tracking-[0.2em] text-white/75"
             >
-              Daniel Samuel <span aria-hidden="true">·</span> Lagos, Nigeria
+              Daniel Samuel <span aria-hidden="true">·</span> Full-Stack Website Developer
             </motion.p>
 
             <motion.h1

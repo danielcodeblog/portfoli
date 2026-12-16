@@ -20,10 +20,10 @@ const SERVICES_DATA: ServiceItem[] = [
   },
   {
     number: '02',
-    title: 'Web & UX Design',
+    title: 'Full-Stack Web Development',
     description:
-      'High-performance React architectures and bespoke user interfaces built for clarity, speed, and conversion — balancing restraint with impact.',
-    deliverables: 'React & Next.js · Design Systems · Responsive UI',
+      'End-to-end websites and web applications engineered with Next.js, React, PostgreSQL, and SQL for clarity, speed, and conversion.',
+    deliverables: 'Next.js & React · PostgreSQL & SQL · APIs & UI',
   },
   {
     number: '03',
@@ -61,7 +61,7 @@ const Services: React.FC = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.25 }}
           transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-          className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-black/10 pb-8"
+          className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-4"
         >
           <div className="space-y-2">
             <span className="font-mono text-xs tracking-[0.2em] uppercase text-[#FF4D12] block font-semibold">
@@ -78,14 +78,14 @@ const Services: React.FC = () => {
             </h2>
           </div>
           <p className="text-sm text-slate-600 max-w-sm leading-relaxed">
-            End-to-end creative direction and frontend architecture tailored for founders, brands, and modern studios.
+            End-to-end full-stack website development, database systems, and UI/UX direction tailored for companies, founders, and modern brands.
           </p>
         </motion.div>
 
         {/* 2-Column Balanced Grid: Accordion + Editorial Media */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-stretch">
           {/* Left Column: Interactive Accordion */}
-          <div className="lg:col-span-7 divide-y divide-black/10 border-t border-b border-black/10 flex flex-col justify-center">
+          <div className="lg:col-span-7 space-y-2 flex flex-col justify-center">
             {SERVICES_DATA.map((service, idx) => {
               const isOpen = activeNumber === service.number;
               return (

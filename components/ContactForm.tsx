@@ -122,7 +122,7 @@ const ContactForm: React.FC = () => {
         initial={{ opacity: 0, scale: 0.96, y: 12 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
         transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-        className="bg-[#111418] border border-white/10 p-8 sm:p-10 md:p-12 rounded-3xl text-white shadow-2xl"
+        className="bg-[#111418] p-8 sm:p-10 md:p-12 rounded-3xl text-white shadow-2xl"
       >
         <div className="w-14 h-14 bg-[#FF4D12]/20 border border-[#FF4D12]/40 rounded-full flex items-center justify-center text-[#FF4D12] mb-6">
           <Check className="w-7 h-7 stroke-[2.5]" />
@@ -150,7 +150,7 @@ const ContactForm: React.FC = () => {
   }
 
   return (
-    <div className="relative p-7 sm:p-9 md:p-11 rounded-3xl bg-[#111418] border border-white/10 shadow-2xl overflow-hidden group">
+    <div className="relative p-7 sm:p-9 md:p-11 rounded-3xl bg-[#111418] shadow-2xl overflow-hidden group">
       <div className="absolute -top-24 -right-24 w-64 h-64 bg-[#FF4D12]/15 blur-[100px] rounded-full pointer-events-none group-hover:bg-[#FF4D12]/25 transition-colors duration-700" />
 
       <div className="relative z-10 mb-7 pr-12">

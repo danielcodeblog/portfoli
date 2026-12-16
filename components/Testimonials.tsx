@@ -29,7 +29,7 @@ const Testimonials: React.FC = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.25 }}
           transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-          className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-black/10 pb-8"
+          className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-4"
         >
           <div className="space-y-2">
             <span className="font-mono text-xs tracking-[0.2em] uppercase text-[#FF4D12] block font-semibold">
@@ -73,7 +73,7 @@ const Testimonials: React.FC = () => {
                 className={`group rounded-3xl p-8 md:p-10 flex flex-col justify-between gap-8 transition-shadow duration-300 ${
                   isDark
                     ? 'bg-[#111418] text-white shadow-xl hover:shadow-2xl'
-                    : 'bg-white text-[#111418] border border-black/10 shadow-sm hover:shadow-xl'
+                    : 'bg-white text-[#111418] shadow-sm hover:shadow-xl'
                 }`}
               >
                 <div className="space-y-6">
@@ -100,16 +100,12 @@ const Testimonials: React.FC = () => {
                   </blockquote>
                 </div>
 
-                <div
-                  className={`flex items-center gap-4 pt-6 border-t ${
-                    isDark ? 'border-white/15' : 'border-black/10'
-                  }`}
-                >
+                <div className="flex items-center gap-4 pt-6">
                   <div
-                    className={`w-14 h-14 rounded-full overflow-hidden shrink-0 border flex items-center justify-center ${
+                    className={`w-14 h-14 rounded-full overflow-hidden shrink-0 flex items-center justify-center ${
                       isDark
-                        ? 'border-white/20 bg-white/10 text-white'
-                        : 'border-black/10 bg-stone-100 text-[#111418]'
+                        ? 'bg-white/10 text-white'
+                        : 'bg-stone-100 text-[#111418]'
                     }`}
                   >
                     {avatarSrc && !failedAvatars[idx] ? (

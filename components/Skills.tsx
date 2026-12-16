@@ -51,7 +51,7 @@ const Skills: React.FC = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.25 }}
             transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-            className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 border-b border-white/10 pb-7"
+            className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-2"
           >
             <div className="space-y-2">
               <span className="font-mono text-xs tracking-[0.2em] uppercase text-[#FF4D12] block font-semibold">
@@ -69,7 +69,7 @@ const Skills: React.FC = () => {
             </div>
 
             <p className="text-sm text-white/70 max-w-md leading-relaxed">
-              Specializing in Next.js web systems, PostgreSQL &amp; SQL data architecture, UI/UX, and hands-on social media management for growing companies.
+              Full-stack website development specializing in Next.js, PostgreSQL &amp; SQL data architecture, UI/UX, and social media management for growing companies.
             </p>
           </motion.div>
 
@@ -77,7 +77,7 @@ const Skills: React.FC = () => {
           <div
             role="tablist"
             aria-label="Filter technical skills"
-            className="flex flex-wrap items-center gap-2 border-b border-white/10 pb-5"
+            className="flex flex-wrap items-center gap-2 pb-2"
           >
             {FILTER_TABS.map((tab) => {
               const isActive = activeTab === tab.id;
@@ -116,7 +116,7 @@ const Skills: React.FC = () => {
                 viewport={{ once: true, amount: 0.15 }}
                 transition={{ duration: 0.45, delay: (idx % 3) * 0.06, ease: [0.16, 1, 0.3, 1] }}
                 whileHover={{ y: -4 }}
-                className="group bg-[#15181E] border border-white/10 hover:border-[#FF4D12]/50 rounded-2xl p-6 flex flex-col justify-between gap-5 transition-colors duration-200"
+                className="group bg-[#15181E] hover:bg-[#191D25] rounded-2xl p-6 flex flex-col justify-between gap-5 transition-colors duration-200"
               >
                 <div className="space-y-2.5">
                   <div className="flex items-center justify-between text-xs font-mono">
@@ -155,7 +155,7 @@ const Skills: React.FC = () => {
         </div>
 
         {/* Part 2: Job Experience Journey Timeline */}
-        <div className="pt-10 border-t border-white/10 space-y-10">
+        <div className="pt-8 space-y-10">
           <motion.div
             initial={{ opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -220,10 +220,10 @@ const Skills: React.FC = () => {
                       scale: isActive ? 1.08 : 1,
                     }}
                     transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-                    className={`absolute -left-12 sm:-left-16 top-6 w-8 h-8 sm:w-10 sm:h-10 rounded-full border flex items-center justify-center font-mono text-[11px] sm:text-xs font-bold tabular-nums transition-colors duration-300 z-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF4D12] ${
+                    className={`absolute -left-12 sm:-left-16 top-6 w-8 h-8 sm:w-10 sm:h-10 rounded-full flex items-center justify-center font-mono text-[11px] sm:text-xs font-bold tabular-nums transition-colors duration-300 z-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF4D12] ${
                       isActive
-                        ? 'bg-[#FF4D12] border-[#FF4D12] text-white shadow-[0_0_24px_rgba(255,77,18,0.45)]'
-                        : 'bg-[#15181E] border-white/20 text-white/65 hover:border-[#FF4D12]/60 hover:text-white'
+                        ? 'bg-[#FF4D12] text-white shadow-[0_0_24px_rgba(255,77,18,0.45)]'
+                        : 'bg-[#181C24] text-white/65 hover:bg-[#222834] hover:text-white'
                     }`}
                   >
                     0{idx + 1}
@@ -235,10 +235,10 @@ const Skills: React.FC = () => {
                     transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
                     onMouseEnter={() => setActiveMilestone(idx)}
                     onClick={() => setActiveMilestone(idx)}
-                    className={`cursor-pointer rounded-2xl border p-6 md:p-7 grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-8 items-start transition-colors duration-300 ${
+                    className={`cursor-pointer rounded-2xl p-6 md:p-7 grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-8 items-start transition-colors duration-300 ${
                       isActive
-                        ? 'bg-[#171B22] border-[#FF4D12]/45'
-                        : 'bg-[#12151B] border-white/10 hover:border-white/25'
+                        ? 'bg-[#191E27]'
+                        : 'bg-[#13161C] hover:bg-[#171B23]'
                     }`}
                   >
                     <div className="lg:col-span-5 space-y-1.5">

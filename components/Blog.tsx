@@ -7,7 +7,7 @@ import { ASSETS } from '../src/assets';
 import { useAdSenseScript } from './useAdSenseScript';
 
 const updateMetaTags = (post: (typeof BLOG_POSTS)[0] | null) => {
-  const defaultTitle = 'yourtchguy | Daniel Samuel | Digital Experiences & Web Architecture';
+  const defaultTitle = 'yourtchguy | Daniel Samuel | Full-Stack Website Developer';
   const defaultDesc =
     'Deep tech analysis, hardware engineering reviews, and elite custom web development architectures. Discover the intersection of high-performance logic and visual aesthetics.';
   const defaultUrl = 'https://yourtechguyng.com';
@@ -131,7 +131,7 @@ const Blog: React.FC = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.25 }}
           transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-          className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-black/10 pb-8"
+          className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-4"
         >
           <div className="space-y-2">
             <span className="font-mono text-xs uppercase tracking-[0.2em] text-[#FF4D12] font-semibold block">
@@ -148,7 +148,7 @@ const Blog: React.FC = () => {
             </h2>
           </div>
           <p className="text-sm text-slate-600 max-w-sm leading-relaxed">
-            Architectural breakdowns, frontend performance engineering, and notes on digital craft.
+            Full-stack engineering notes, database optimization guides, and insights on building fast web systems.
           </p>
         </motion.div>
 
@@ -162,10 +162,10 @@ const Blog: React.FC = () => {
             viewport={{ once: true, amount: 0.15 }}
             transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
             whileHover={{ y: -5 }}
-            className="lg:col-span-8 group relative bg-[#111418] border border-white/10 rounded-3xl p-6 sm:p-8 md:p-10 text-white shadow-xl transition-shadow duration-300 hover:shadow-2xl overflow-hidden cursor-pointer flex flex-col justify-between"
+            className="lg:col-span-8 group relative bg-[#111418] rounded-3xl p-6 sm:p-8 md:p-10 text-white shadow-xl transition-shadow duration-300 hover:shadow-2xl overflow-hidden cursor-pointer flex flex-col justify-between"
             onClick={() => setActivePost(featured)}
           >
-            <div className="w-full h-56 sm:h-72 md:h-80 overflow-hidden rounded-2xl relative mb-6 border border-white/10 bg-[#0D0F12] flex-shrink-0">
+            <div className="w-full h-56 sm:h-72 md:h-80 overflow-hidden rounded-2xl relative mb-6 bg-[#0D0F12] flex-shrink-0">
               {!failedImages[featured.id] ? (
                 <img
                   src={featured.imageUrl}
@@ -234,7 +234,7 @@ const Blog: React.FC = () => {
                 viewport={{ once: true, amount: 0.15 }}
                 transition={{ duration: 0.55, delay: 0.08 + idx * 0.08, ease: [0.16, 1, 0.3, 1] }}
                 whileHover={{ y: -5 }}
-                className="w-full flex-1 group relative bg-white hover:bg-stone-50 border border-black/10 rounded-3xl p-5 cursor-pointer transition-shadow duration-200 hover:shadow-lg flex flex-col justify-between"
+                className="w-full flex-1 group relative bg-white hover:bg-stone-50 rounded-3xl p-5 cursor-pointer transition-shadow duration-200 hover:shadow-lg flex flex-col justify-between"
                 onClick={() => setActivePost(post)}
               >
                 <div>
@@ -286,7 +286,7 @@ const Blog: React.FC = () => {
 
         {/* Technical Library Divider */}
         <div className="pt-4">
-          <div className="flex items-center justify-between border-b border-black/10 pb-4">
+          <div className="flex items-center justify-between pb-2">
             <p className="text-xs font-mono tracking-[0.2em] uppercase text-slate-600 flex items-center gap-2">
               <BookOpen className="w-4 h-4 text-[#FF4D12]" aria-hidden="true" />
               <span>Technical Library</span>
@@ -308,7 +308,7 @@ const Blog: React.FC = () => {
               viewport={{ once: true, amount: 0.1 }}
               transition={{ duration: 0.5, delay: (idx % 3) * 0.07, ease: [0.16, 1, 0.3, 1] }}
               whileHover={{ y: -5 }}
-              className="w-full group relative bg-white hover:bg-stone-50 border border-black/10 rounded-3xl p-6 cursor-pointer transition-shadow duration-200 hover:shadow-lg flex flex-col justify-between"
+              className="w-full group relative bg-white hover:bg-stone-50 rounded-3xl p-6 cursor-pointer transition-shadow duration-200 hover:shadow-lg flex flex-col justify-between"
               onClick={() => setActivePost(post)}
             >
               <div>
@@ -349,7 +349,7 @@ const Blog: React.FC = () => {
                 </p>
               </div>
 
-              <div className="mt-6 pt-4 border-t border-black/5 flex items-center justify-between text-xs font-bold uppercase tracking-wider text-slate-500 group-hover:text-[#FF4D12] transition-colors">
+              <div className="mt-6 pt-2 flex items-center justify-between text-xs font-bold uppercase tracking-wider text-slate-500 group-hover:text-[#FF4D12] transition-colors">
                 <span>Read Article</span>
                 <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </div>
@@ -374,10 +374,10 @@ const Blog: React.FC = () => {
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.96, y: 14 }}
               transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
-              className="bg-white text-[#111418] w-full max-w-4xl h-full max-h-[90vh] overflow-y-auto rounded-3xl border border-black/10 shadow-2xl relative flex flex-col"
+              className="bg-white text-[#111418] w-full max-w-4xl h-full max-h-[90vh] overflow-y-auto rounded-3xl shadow-2xl relative flex flex-col"
               onClick={(e) => e.stopPropagation()}
             >
-              <div className="sticky top-0 bg-white/95 backdrop-blur-md z-30 px-6 sm:px-10 py-5 border-b border-black/10 flex justify-between items-center">
+              <div className="sticky top-0 bg-white/95 backdrop-blur-md z-30 px-6 sm:px-10 py-5 flex justify-between items-center">
                 <span className="text-xs font-mono text-[#FF4D12] font-semibold">
                   {activePost.date}
                   {activePost.readTime ? ` · ${activePost.readTime} read` : ''}
@@ -403,7 +403,7 @@ const Blog: React.FC = () => {
                 </div>
 
                 {!failedImages[activePost.id] && (
-                  <div className="w-full h-56 sm:h-72 md:h-96 overflow-hidden rounded-2xl relative border border-black/10 bg-[#111418]">
+                  <div className="w-full h-56 sm:h-72 md:h-96 overflow-hidden rounded-2xl relative bg-[#111418]">
                     <img
                       src={activePost.imageUrl}
                       alt={activePost.title}
@@ -414,7 +414,7 @@ const Blog: React.FC = () => {
                   </div>
                 )}
 
-                <div className="pt-6 border-t border-black/10">
+                <div className="pt-4">
                   <div className="max-w-none space-y-5 text-sm sm:text-base md:text-lg text-slate-700 leading-relaxed">
                     {activePost.content.split('\n\n').map((paragraph, index) => (
                       <p key={index} className="whitespace-pre-line">

@@ -32,7 +32,7 @@ const Projects: React.FC = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.25 }}
           transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-          className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-black/10 pb-8"
+          className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-4"
         >
           <div className="space-y-2">
             <span className="font-mono text-xs tracking-[0.2em] uppercase text-[#FF4D12] block font-semibold">
@@ -113,7 +113,7 @@ const Projects: React.FC = () => {
               <div
                 key={project.id}
                 id={`work-card-${project.id}`}
-                className="sticky w-full rounded-3xl sm:rounded-[2.5rem] overflow-hidden p-6 sm:p-10 md:p-12 shadow-[0_30px_65px_-15px_rgba(0,0,0,0.45)] border border-white/10 mb-16 sm:mb-24 last:mb-0 group/card"
+                className="sticky w-full rounded-3xl sm:rounded-[2.5rem] overflow-hidden p-6 sm:p-10 md:p-12 shadow-[0_30px_65px_-15px_rgba(0,0,0,0.45)] mb-16 sm:mb-24 last:mb-0 group/card"
                 style={{
                   backgroundColor: bgColor,
                   top: `${topOffset}px`,
@@ -182,7 +182,7 @@ const Projects: React.FC = () => {
                       href={project.link}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="block w-full aspect-[16/10] rounded-2xl sm:rounded-3xl overflow-hidden shadow-xl border border-white/10 relative group/img bg-[#0D0F12]"
+                      className="block w-full aspect-[16/10] rounded-2xl sm:rounded-3xl overflow-hidden shadow-xl relative group/img bg-[#0D0F12]"
                     >
                       {!failedImages[project.id] ? (
                         <img

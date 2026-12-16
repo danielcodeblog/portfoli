@@ -39,11 +39,6 @@ const AboutSection: React.FC = () => {
     window.dispatchEvent(new CustomEvent('open-contact-modal'));
   };
 
-  const scrollToWorks = () => {
-    const elem = document.getElementById('works');
-    if (elem) elem.scrollIntoView({ behavior: 'smooth' });
-  };
-
   return (
     <section
       id="about"
@@ -63,7 +58,7 @@ const AboutSection: React.FC = () => {
               01 · About yourtchguy
             </p>
             <p className="text-sm text-white/90 leading-relaxed max-w-xs">
-              Daniel Samuel is a frontend architect and UI/UX designer with 5+ years crafting high-performance digital products for global teams.
+              Daniel Samuel is a full-stack website developer and UI/UX designer with 5+ years building end-to-end web platforms for companies and global teams.
             </p>
           </motion.div>
 
@@ -165,7 +160,7 @@ const AboutSection: React.FC = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.55, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
-          className="flex flex-wrap items-center justify-between gap-6 pt-2 border-t border-white/20"
+          className="flex flex-wrap items-center justify-between gap-6 pt-2"
         >
           <div className="flex flex-wrap items-center gap-4 pt-4">
             <motion.button
@@ -180,19 +175,7 @@ const AboutSection: React.FC = () => {
                 <ArrowUpRight className="w-3.5 h-3.5" />
               </span>
             </motion.button>
-
-            <button
-              type="button"
-              onClick={scrollToWorks}
-              className="text-xs font-bold uppercase tracking-[0.16em] text-white/90 hover:text-[#111418] py-2.5 px-4 transition-colors whitespace-nowrap shrink-0"
-            >
-              View Portfolio
-            </button>
           </div>
-
-          <p className="text-xs font-mono uppercase tracking-[0.16em] text-white/80 pt-4">
-            Previously with Sleekabyte UK · Available Globally
-          </p>
         </motion.div>
       </div>
     </section>

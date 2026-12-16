@@ -104,7 +104,7 @@ const Header: React.FC = () => {
         <div
           className={`max-w-[1440px] mx-auto flex items-center justify-between gap-8 transition-all duration-300 pointer-events-auto ${
             scrolled
-              ? 'bg-[#0D0F12]/90 backdrop-blur-xl py-2.5 px-6 rounded-full border border-white/10 shadow-2xl text-white'
+              ? 'bg-[#0D0F12]/90 backdrop-blur-xl py-2.5 px-6 rounded-full shadow-2xl text-white'
               : 'bg-transparent py-0 px-0 text-white'
           }`}
         >
@@ -174,7 +174,7 @@ const Header: React.FC = () => {
               exit={{ opacity: 0, rotate: 90 }}
               transition={{ duration: 0.25 }}
               onClick={() => setIsMenuOpen(false)}
-              className="absolute top-6 right-6 text-white hover:text-[#FF4D12] p-3 rounded-full border border-white/10 transition-colors min-w-[44px] min-h-[44px] flex items-center justify-center"
+              className="absolute top-6 right-6 text-white hover:text-[#FF4D12] p-3 rounded-full bg-white/10 transition-colors min-w-[44px] min-h-[44px] flex items-center justify-center"
               aria-label="Close Menu"
             >
               <X className="w-5 h-5" />

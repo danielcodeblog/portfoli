@@ -137,21 +137,21 @@ export const EXPERIENCES: Experience[] = [
   },
   {
     company: 'yourtchguy',
-    role: 'Frontend Architect & Full-Stack Developer',
+    role: 'Full-Stack Website Developer',
     period: '2025 — Present',
-    description: 'Leading end-to-end architecture and UI/UX engineering for global founders and brands — shipping Next.js, React, PostgreSQL, and SEO-optimized platforms across fintech, healthcare, e-commerce, and digital media.'
+    description: 'Leading end-to-end full-stack website development and UI/UX engineering for global founders and companies — shipping Next.js, React, PostgreSQL, and SEO-optimized platforms across fintech, healthcare, e-commerce, and digital media.'
   },
   {
     company: 'Sleekabyte UK',
-    role: 'Web Developer (Remote)',
+    role: 'Full-Stack Web Developer (Remote)',
     period: '2025',
-    description: 'Collaborated with international teams to design and deploy custom WordPress and frontend web platforms for tech clients. Translated Figma design systems into responsive, cross-browser compatible code.'
+    description: 'Collaborated with international teams to design and deploy custom WordPress and full-stack web platforms for tech clients. Translated Figma design systems into responsive, cross-browser compatible code.'
   },
   {
     company: 'Freelance',
-    role: 'Web Developer & UI/UX Designer',
+    role: 'Full-Stack Website Developer & UI/UX Designer',
     period: '2020 — 2024',
-    description: 'Specialized in building responsive websites and full-stack web applications using React, JavaScript, SQL, PHP/MySQL, and modern UI/UX design systems.'
+    description: 'Built responsive websites and full-stack web applications end-to-end using React, Next.js, JavaScript, PostgreSQL, SQL, PHP/MySQL, and modern UI/UX design systems.'
   }
 ];
 
@@ -181,7 +181,7 @@ export const WORKFLOW_STEPS = [
 export const FAQS = [
   {
     question: 'WHAT SERVICES DO YOU OFFER?',
-    answer: 'I specialize in modern frontend engineering (React, Next.js, TypeScript, Tailwind CSS), full-stack architectures (PostgreSQL, Node.js), custom UI/UX design systems, and Google AdSense / SEO monetization optimization.'
+    answer: 'I specialize in full-stack website development (Next.js, React, TypeScript, Tailwind CSS), backend APIs and database architecture (PostgreSQL, SQL, Node.js, PHP/MySQL), custom UI/UX design systems, and Google AdSense / SEO optimization.'
   },
   {
     question: 'HOW DO WE SCOPE A PROJECT TOGETHER?',
@@ -237,7 +237,7 @@ export const PRICING_PLANS = [
 ];
 
 export const DANIEL_CONTEXT = `
-You are Daniel Samuel's AI assistant. Daniel is a creative Web Developer and Frontend Engineer with 5+ years of experience in graphic design and web development. 
+You are Daniel Samuel's AI assistant. Daniel is a Full-Stack Website Developer with 5+ years of experience building end-to-end web platforms, backend databases, and UI/UX systems. 
 His portfolio includes Israel Amedu, 1031 Matcha (1031matcha.net), Dr. Glory Ukwenga (gloryukwenga.com), CAIH Group, Queue Receipts, SmileCraft Clinic, and Astra Athletics (premier NIL athlete platform).
 His motto: "Every design tells a story, and every story deserves to be told beautifully."
 Provide info about his works, tech stack (Next.js, React, TypeScript, PostgreSQL, SQL, PHP, MySQL, Tailwind CSS), and services (Web Development, UI/UX, SEO, and Google AdSense).
